@@ -220,7 +220,7 @@
     bar.append(group(add),
       group(style, b("B", "Chữ đậm", f("bold"), "ptk-bold"), b("I", "Chữ nghiêng", f("italic"), "ptk-ital"), b("• Danh sách", "Danh sách gạch đầu dòng", f("insertUnorderedList")), b("Liên kết", "Gắn hoặc đổi liên kết", editLink)),
       group(b("↑", "Đưa khối đang chọn lên", function () { move(-1); }), b("↓", "Đưa khối đang chọn xuống", function () { move(1); }), b("Rộng hơn", "Chọn khối lớn hơn bao ngoài", widen),
-        b("Nhân bản", "Chép thêm một khối giống khối đang chọn", duplicate), b("Đổi ảnh/video", "Thay ảnh hoặc video đang chọn", replaceMedia), b("Xoá khối", "Xoá khối đang chọn", removeSel, "ptk-danger")),
+        b("Nhân bản", "Chép thêm một khối giống khối đang chọn", duplicate), b("Đổi ảnh/video", "Thay ảnh hoặc video đang chọn", replaceMedia), b("Cỡ gốc", "Bỏ co giãn của khối đang chọn", resetSize), b("Xoá khối", "Xoá khối đang chọn", removeSel, "ptk-danger")),
       end);
   }
   function format(name, value) {
@@ -249,9 +249,9 @@
       tocFollow = {};
       all(".toc a[href^='#']", main).forEach(function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.textContent.trim() === a.textContent.trim()) tocFollow[t.id] = 1; });
       all(".prose h2:not([id]),.prose h3:not([id])", main).forEach(function (x) { x.setAttribute("data-ptk-plain", ""); }); // tiêu đề cũ vốn không nằm trong mục lục
-      editing = true; document.body.classList.add("ptk-editing"); prepare(); showBar();
+      editing = true; document.body.classList.add("ptk-editing"); buildFrame(); prepare(); showBar();
       document.execCommand("defaultParagraphSeparator", false, "p");
-      toast("Bấm vào chữ để sửa. Bấm vào một khối rồi dùng thanh dưới để thêm, xoá, di chuyển.", "ok");
+      toast("Bấm vào chữ để sửa. Bấm vào một khối rồi kéo các góc để co giãn, cầm nút ✥ Kéo để di chuyển.", "ok");
     }).catch(fail).then(function () { busy = false; });
   }
   function prepare() {
@@ -268,7 +268,7 @@
     });
     all(".ptk-embed", main).forEach(function (e) { e.contentEditable = "false"; });
   }
-  function touched() { dirty = true; }
+  function touched() { dirty = true; setTimeout(place, 0); }
   function snap() { undo.push(main.innerHTML); if (undo.length > 60) undo.shift(); lastSnap = Date.now(); }
   function undoOnce() {
     if (!undo.length) return toast("Không còn gì để hoàn tác.");
@@ -277,8 +277,9 @@
   function select(el) {
     if (sel) { sel.classList.remove("ptk-sel"); if (!sel.className) sel.removeAttribute("class"); }
     sel = el; if (el) el.classList.add("ptk-sel");
+    place();
   }
-  var ITEM = "img,figure,.btn,.card,.mod,.note,.c-item,.feature-block,.pill,tr,details,li,.pal-group,.stats>div,.prose>*,.ptk-text>*";
+  var ITEM = "img,figure,.btn,.card,.mod,.note,.c-item,.feature-block,.pill,tr,details,li,.pal-group,.stats>div,.prose>*,.ptk-text>*,.wrap>*,.grid-2>*,.grid-3>*,.ptk-cols>*";
   function pick(t) {
     var el = t.closest(ITEM);
     if (el && main.contains(el)) return el;
@@ -288,7 +289,7 @@
   function need() { if (sel && main.contains(sel)) return sel; toast("Hãy bấm vào một khối trên trang trước."); return null; }
   function widen() {
     var s = need(); if (!s || s.parentNode === main) return;
-    var p = s.parentNode; while (p.parentNode !== main && p.parentNode.children.length === 1) p = p.parentNode;
+    var p = s.parentNode; while (p.matches(".wrap") && p.parentNode !== main && p.parentNode.children.length === 1) p = p.parentNode;
     select(p);
   }
   function move(d) {
@@ -382,6 +383,181 @@
     if (!im) return toast("Hãy bấm vào ảnh hoặc video cần thay.");
     pickImage().then(function (u) { snap(); im.src = u; touched(); }).catch(fail);
   }
+
+  // ---------- Kéo góc để co giãn, cầm kéo để di chuyển ----------
+  var FIXED = ".toc,.chooser,#timeline,#dl-assets,form,.palette,svg,.ptk-embed"; // cụm có cấu trúc riêng: chỉ di chuyển nguyên cụm
+  var ROWS = "li,tr,.pal-group,.c-item,.stats>div";                                // chỉ đổi chỗ với các mục cùng danh sách
+  var INLINE = "a,img,span,b,i,em,strong";
+  var frame, grip, sizeTag, dropMark, chip, acting = false, skipClick = false;
+  function buildFrame() {
+    if (frame) return;
+    frame = h("div", { id: "ptk-frame", hidden: true });
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) {
+      frame.append(h("i", { class: "ptk-h" + (c[1] < 0 ? "t" : "b") + (c[0] < 0 ? "l" : "r"), title: "Kéo để co giãn", onpointerdown: function (e) { startResize(e, c[0], c[1]); } }));
+    });
+    grip = h("b", { class: "ptk-grip", title: "Cầm và kéo để di chuyển khối", text: "✥ Kéo", onpointerdown: function (e) { if (!e.button && !busy && sel) startDrag(e, sel); } });
+    sizeTag = h("span", { class: "ptk-size", hidden: true }); frame.append(grip, sizeTag);
+    dropMark = h("div", { id: "ptk-drop", hidden: true }); chip = h("div", { id: "ptk-chip", hidden: true });
+    document.body.append(frame, dropMark, chip);
+    window.addEventListener("scroll", place, { passive: true }); window.addEventListener("resize", place);
+    if (window.ResizeObserver) new ResizeObserver(place).observe(main);
+  }
+  function place() {
+    if (!frame) return;
+    var on = editing && sel && main.contains(sel); frame.hidden = !on; if (!on) return;
+    var r = sel.getBoundingClientRect(), max = document.documentElement.clientWidth - 8, l = Math.max(8, r.left), w = Math.min(max, r.right) - l;
+    frame.style.left = l + scrollX + "px"; frame.style.top = r.top + scrollY + "px"; frame.style.width = w + "px"; frame.style.height = r.height + "px";
+    frame.classList.toggle("ptk-nosize", sel.matches(ROWS));
+    grip.style.top = Math.min(Math.max(0, 80 - r.top), Math.max(0, r.height - 30)) - 14 + "px"; // luôn thấy nút cầm dù khối cao hơn màn hình
+  }
+  function px(v) { return parseFloat(v) || 0; }
+  function inner(el) { // vùng chứa nội dung, không tính lề trong
+    var r = el.getBoundingClientRect(), c = getComputedStyle(el), l = r.left + px(c.borderLeftWidth) + px(c.paddingLeft);
+    return { left: l, width: r.right - px(c.borderRightWidth) - px(c.paddingRight) - l };
+  }
+  function inFlow(el) { return /^(block|flow-root|list-item|table-cell)$/.test(getComputedStyle(el.parentNode).display) && !/^inline/.test(getComputedStyle(el).display); }
+  function columns(p) { // lưới có các cột bằng nhau: {n, w, gap}
+    var c = getComputedStyle(p); if (c.display !== "grid") return null;
+    var t = c.gridTemplateColumns.split(" ").map(px).filter(Boolean);
+    return { n: t.length, w: t[0], gap: px(c.columnGap), even: t.length > 1 && t.every(function (x) { return Math.abs(x - t[0]) < 2; }) };
+  }
+  function unsize(el, names) {
+    (names || ["w", "h", "span"]).forEach(function (n) { el.classList.remove("ptk-" + n); ({ w: ["--w", "--x"], h: ["--h"], span: ["--s"] })[n].forEach(function (p) { el.style.removeProperty(p); }); });
+    if (!el.getAttribute("style")) el.removeAttribute("style"); if (!el.className) el.removeAttribute("class");
+  }
+  function sizeBox(s) { return s.parentNode === main && s.querySelector(":scope>.wrap") || s; } // phần trải hết màn hình: co giãn nội dung bên trong
+  function resetSize() { var s = need(); if (!s) return; snap(); unsize(sizeBox(s)); unsize(s); touched(); }
+  function session(move, end) { // theo dõi con trỏ tới khi thả; Esc để bỏ
+    acting = true; document.body.classList.add("ptk-acting");
+    function stop(ok) { return function (e) {
+      if (e.type === "keydown") { if (e.key !== "Escape") return; e.preventDefault(); }
+      window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", no); window.removeEventListener("keydown", no, true);
+      acting = false; document.body.classList.remove("ptk-acting"); skipClick = true; setTimeout(function () { skipClick = false; }, 0);
+      end(ok && e.type === "pointerup"); place();
+    }; }
+    var up = stop(true), no = stop(false);
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", no); window.addEventListener("keydown", no, true);
+  }
+  function startResize(e, cx, cy) {
+    if (e.button || busy || !sel) return; e.preventDefault();
+    var s = sel, box = sizeBox(s), whole = box !== s, media = s.matches("img,figure"), flow = !whole && inFlow(box), P = inner(box.parentNode), grid = whole ? null : columns(box.parentNode);
+    var R = box.getBoundingClientRect(), H = s.getBoundingClientRect().height, x0 = e.clientX, y0 = e.clientY, moved = false, cell = 0;
+    if (grid) { cell = grid.w; if (!grid.even) { var keep = box.classList.contains("ptk-w"); box.classList.remove("ptk-w"); cell = box.getBoundingClientRect().width; if (keep) box.classList.add("ptk-w"); } }
+    function put(k, v) { box.style.setProperty(k, v); }
+    session(function (ev) {
+      var dx = (ev.clientX - x0) * cx * (whole ? 2 : 1), dy = (ev.clientY - y0) * cy, tag;
+      if (!moved) { if (Math.abs(dx) + Math.abs(dy) < 4) return; moved = true; snap(); }
+      if (media && Math.abs(dy) * R.width / R.height > Math.abs(dx)) dx = dy * R.width / R.height;
+      if (media || Math.abs(dx) > 5 || box.classList.contains("ptk-w")) {
+        var w = Math.max(60, R.width + dx);
+        if (grid && grid.even && w > cell * 1.2) { // kéo rộng quá một ô: chiếm thêm cột
+          var n = Math.min(grid.n, Math.max(2, Math.round((w + grid.gap) / (grid.w + grid.gap)))); unsize(box, ["w"]);
+          box.classList.add("ptk-span"); put("--s", n); tag = n + "/" + grid.n + " cột";
+        } else {
+          if (grid) unsize(box, ["span"]);
+          var full = grid ? cell : P.width, room = flow ? (cx > 0 ? P.left + P.width - R.left : R.right - P.left) : full; w = Math.min(w, room);
+          var p = Math.min(100, Math.round(w / full * 100)); box.classList.add("ptk-w"); put("--w", p + "%"); tag = p + "%";
+          if (whole) put("--x", "auto"); else if (grid) put("--x", cx < 0 ? "auto" : "0");
+          else if (flow) put("--x", Math.max(0, Math.min(100 - p, Math.round((cx > 0 ? R.left - P.left : R.right - P.left - w) / full * 100))) + "%");
+        }
+      }
+      if (!media && (Math.abs(dy) > 5 || s.classList.contains("ptk-h"))) { s.classList.add("ptk-h"); s.style.setProperty("--h", Math.max(20, Math.round(H + dy)) + "px"); }
+      place(); sizeTag.hidden = false; sizeTag.textContent = (tag ? "Rộng " + tag + " · " : "") + "Cao " + Math.round(s.getBoundingClientRect().height) + "px";
+    }, function (ok) {
+      sizeTag.hidden = true; if (!moved) return;
+      if (!ok) return undoOnce();
+      if (s.classList.contains("ptk-h") && s.getBoundingClientRect().height > px(s.style.getPropertyValue("--h")) + 2) unsize(s, ["h"]); // thấp hơn nội dung thì không có tác dụng
+      touched();
+    });
+  }
+  function dragUnit(s) {
+    s = s.matches("img,.ptk-embed") && s.closest("figure") || s;
+    if (s.matches(ROWS) && !s.closest(".toc")) return s;
+    for (var z; s.parentNode !== main && (z = s.parentNode.closest(FIXED)) && main.contains(z);) s = z;
+    return s;
+  }
+  function topOf(t) { while (t && t.parentNode !== main) t = t.parentNode; return t; }
+  function findDrop(s, x, y) {
+    var t = document.elementFromPoint(x, y), inl = s.matches(INLINE), el, r, z;
+    if (!t || t === main || !main.contains(t)) return null;
+    if (s.contains(t)) return { self: true };
+    if (s.parentNode === main) return side(topOf(t), y, "y");
+    if (s.matches(ROWS)) { for (el = t; el !== main && el.parentNode !== s.parentNode;) el = el.parentNode; return el === main ? null : side(el, across(el) ? x : y, across(el) ? "x" : "y"); }
+    var sec = topOf(t); r = sec.getBoundingClientRect();
+    if (y - r.top < 16 || r.bottom - y < 16) return side(sec, y, "y", true);
+    el = pick(t);
+    while ((z = el.parentNode !== main && el.parentNode.closest(FIXED + ",table,ul,ol,details,.c-item,.stats")) && main.contains(z)) el = z;
+    if (!inl) while (el !== main && (z = el.parentNode.closest("p,h1,h2,h3,h4,h5,h6,a,span,b,figcaption,summary")) && main.contains(z)) el = z;
+    if (el.contains(s) && el !== sec && !s.parentNode.contains(el)) el = nearest(s.parentNode, s, y) || el;
+    if (el === sec) { el = nearest(sec.querySelector(".wrap") || sec, s, y); if (!el) return side(sec, y, "y", true); }
+    if (el === s || el.contains(s)) return { self: true };
+    if (across(el)) return side(el, x, "x");
+    r = el.getBoundingClientRect(); // thả sát mép trái/phải của một khối: xếp hai khối cạnh nhau
+    if (!inl && !el.matches(INLINE) && innerWidth > 900 && r.width > 320 && (x - r.left < r.width * .16 || r.right - x < r.width * .16)) return { el: el, after: x > r.left + r.width / 2, axis: "x", cols: true };
+    return side(el, y, "y");
+  }
+  function nearest(p, s, y) {
+    return [].filter.call(p.children, function (c) { return c !== s && !c.contains(s) && c.offsetHeight; }).sort(function (a, b) { return gap(a) - gap(b); })[0];
+    function gap(c) { var r = c.getBoundingClientRect(); return y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0; }
+  }
+  function across(el) { // các khối cùng cấp có đang xếp ngang không
+    var c = getComputedStyle(el.parentNode), g = columns(el.parentNode);
+    return g ? g.n > 1 : /flex/.test(c.display) ? !/column/.test(c.flexDirection) : /^inline/.test(getComputedStyle(el).display);
+  }
+  function side(el, v, axis, section) { var r = el.getBoundingClientRect(); return { el: el, axis: axis, section: section, after: v > (axis === "x" ? r.left + r.width / 2 : r.top + r.height / 2) }; }
+  function shiftTo(s, dx) { // khối đã thu hẹp: kéo ngang để đặt trái, giữa, phải
+    if (!s.classList.contains("ptk-w") || !inFlow(s)) return null;
+    var P = inner(s.parentNode), R = s.getBoundingClientRect(), w = R.width / P.width * 100, p = Math.max(0, Math.min(100 - w, (R.left + dx - P.left) / P.width * 100));
+    [0, (100 - w) / 2, 100 - w].forEach(function (k) { if (Math.abs(p - k) < 3) p = k; });
+    return { p: Math.round(p * 10) / 10, left: P.left + p / 100 * P.width, r: R };
+  }
+  function mark(l, t, w, hh, box) { dropMark.hidden = false; dropMark.className = box ? "ptk-box" : ""; dropMark.style.cssText = "left:" + l + "px;top:" + t + "px;width:" + w + "px;height:" + hh + "px"; }
+  function startDrag(e, from) {
+    e.preventDefault();
+    var s = dragUnit(from), x0 = e.clientX, y0 = e.clientY, x = x0, y = y0, scroll0 = scrollY, to = null, shift = null, on = false, timer;
+    function look() {
+      to = findDrop(s, x, y); shift = to && to.self && Math.abs(y - y0 + scrollY - scroll0) < 60 ? shiftTo(s, x - x0) : null; dropMark.hidden = true;
+      if (shift) return mark(shift.left, shift.r.top, shift.r.width, shift.r.height, true);
+      if (!to || to.self) return;
+      var r = to.el.getBoundingClientRect();
+      if (to.axis === "x") mark((to.after ? r.right + 4 : r.left - 8), r.top, 4, r.height); else mark(Math.max(0, r.left), (to.after ? r.bottom + 2 : r.top - 6), r.width, 4);
+    }
+    session(function (ev) {
+      x = ev.clientX; y = ev.clientY;
+      if (!on) {
+        if (Math.abs(x - x0) + Math.abs(y - y0) < 6) return;
+        on = true; select(s); getSelection().removeAllRanges(); frame.classList.add("ptk-moving"); chip.hidden = false;
+        chip.textContent = (s.textContent.trim().replace(/\s+/g, " ").slice(0, 40) || (s.querySelector("iframe,video") ? "Video" : "Ảnh")) + "…";
+        timer = setInterval(function () { var v = y < 100 ? y - 100 : y > innerHeight - 130 ? y - innerHeight + 130 : 0; if (v) { scrollBy(0, v / 5); look(); } }, 16);
+      }
+      chip.style.left = x + 14 + "px"; chip.style.top = y + 14 + "px"; look();
+    }, function (ok) {
+      clearInterval(timer); frame.classList.remove("ptk-moving"); chip.hidden = dropMark.hidden = true;
+      if (!on || !ok) return;
+      if (shift) { snap(); s.style.setProperty("--x", shift.p + "%"); return touched(); }
+      if (to && !to.self) drop(s, to);
+    });
+  }
+  function drop(s, to) {
+    var el = to.el, old = s.parentNode;
+    if (!to.cols && !(to.section && old !== main) && (to.after ? el.nextElementSibling : el.previousElementSibling) === s) return;
+    snap();
+    if (to.section && old !== main) {
+      var sec = h("section", { class: "ptk-block" }, h("div", { class: "wrap" })); if (to.after) el.after(sec); else el.before(sec);
+      (s.matches(INLINE) ? sec.firstChild.appendChild(document.createElement("p")) : sec.firstChild).append(s);
+    } else if (to.cols) {
+      var c = h("div", { class: "ptk-cols" }); el.before(c); unsize(el, ["w", "span"]); c.append(el); if (to.after) c.append(s); else c.prepend(s);
+    } else if (to.after) el.after(s); else el.before(s);
+    if (s.parentNode !== old) { unsize(s, ["span"]); if (!inFlow(s)) unsize(s, ["w"]); }
+    for (var p = old; p !== main && main.contains(p) && p.matches("p,.wrap,.ptk-cols,section") && !p.children.length && !p.textContent.trim();) { var up = p.parentNode; p.remove(); p = up; }
+    if (old.matches(".ptk-cols") && old.children.length === 1 && main.contains(old)) { unsize(old.firstElementChild, ["w", "span"]); old.replaceWith(old.firstElementChild); }
+    prepare(); select(s); touched();
+  }
+  main.addEventListener("pointerdown", function (e) { // ảnh và video: cầm thẳng vào để kéo
+    if (!editing || e.button || busy || e.pointerType === "touch") return;
+    var m = e.target.closest("img,.ptk-embed"); if (m && !m.closest(".palette")) startDrag(e, m);
+  });
+  main.addEventListener("dragstart", function (e) { if (editing) e.preventDefault(); });
 
   // ---------- Khối mới ----------
   var NEWTEXT = "<h2>Tiêu đề mới</h2><p>Bấm vào đây để viết nội dung.</p>";
@@ -606,7 +782,7 @@
     if (e.target.closest("a,summary,button,label")) e.preventDefault();
     var tab = e.target.closest(".palette-tabs button");
     if (tab) showTab(tab.closest(".palette"), [].indexOf.call(tab.parentNode.children, tab));
-    select(pick(e.target));
+    if (!skipClick) select(pick(e.target));
   }, true);
   main.addEventListener("submit", function (e) { if (editing) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   main.addEventListener("beforeinput", function (e) {
@@ -625,7 +801,7 @@
     var g = getSelection(); if (editing && g.rangeCount && main.contains(g.anchorNode) && editable(g.anchorNode)) lastRange = g.getRangeAt(0).cloneRange();
   });
   document.addEventListener("keydown", function (e) {
-    if (!editing || !(e.ctrlKey || e.metaKey) || document.querySelector(".ptk-dialog[open]")) return;
+    if (!editing || acting || !(e.ctrlKey || e.metaKey) || document.querySelector(".ptk-dialog[open]")) return;
     var k = e.key.toLowerCase();
     if (k === "s") { e.preventDefault(); if (!busy) save(); }
     else if (k === "z" && !e.shiftKey) { e.preventDefault(); undoOnce(); }

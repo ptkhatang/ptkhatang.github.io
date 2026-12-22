@@ -39,6 +39,7 @@ file cài đặt để trên **GitHub Releases**.
 Nút **Đăng nhập** ở menu và chân trang. Sau khi đăng nhập có thanh công cụ dưới màn hình:
 
 - **Sửa trang này** — bấm vào chữ để sửa; thêm văn bản, ảnh, video (YouTube, Facebook, Vimeo, Google Drive hoặc file MP4 ≤ 40 MB), thẻ, bảng, nút; nhân bản, di chuyển, xoá khối. Bấm **Lưu và đăng**, website cập nhật sau 1–2 phút.
+- **Co giãn và kéo thả** — bấm vào khối: kéo 4 góc để đổi rộng/cao (ảnh, video giữ tỷ lệ); cầm nút **✥ Kéo** thả vào chỗ có vạch xanh. Thả sát mép trái/phải của khối khác để xếp cạnh nhau. **Cỡ gốc** bỏ co giãn, **Esc** bỏ thao tác đang kéo. Kích thước riêng chỉ áp dụng trên màn hình rộng; điện thoại tự xếp một cột.
 - **Các trang** — tạo trang mới, đổi tên/ẩn/sắp xếp menu, xoá trang đã tạo.
 - **Cài đặt web** — liên hệ, logo, màu, chân trang, lịch sử phiên bản.
 - **Lịch sử** — khôi phục bản cũ của trang hoặc cài đặt.

@@ -326,3 +326,14 @@ button.login{font:inherit;font-weight:550;color:#9fb3c8;background:none;border:0
 [data-ptk-login][hidden]{display:none!important}
 .no-email .card:has(#contact-form){display:none}
 .rel-dl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.rel-dl .btn{padding:8px 16px;font-size:.92rem}
+
+/* Khối được kéo co giãn / xếp cạnh nhau trong chế độ sửa; màn hình hẹp trở về một cột */
+.ptk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;align-items:start;margin:0 0 20px}
+.ptk-cols>*{min-width:0}
+@media (min-width:701px){
+#main .ptk-w{width:var(--w);max-width:100%;margin-left:var(--x,0)}
+#main img.ptk-w{height:auto}
+#main .ptk-h{min-height:var(--h)}
+}
+@media (min-width:901px){#main .ptk-span{grid-column:span var(--s)}}
+.site-footer .cols>*{min-width:0}.site-footer .cols a{overflow-wrap:anywhere}
