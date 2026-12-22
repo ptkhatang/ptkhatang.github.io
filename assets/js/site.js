@@ -51,7 +51,7 @@
     var w = header.firstChild;
     if (w.scrollWidth > w.clientWidth || window.innerWidth < 760) header.classList.add("compact");
   }
-  fitNav(); window.addEventListener("resize", fitNav);
+  fitNav(); window.addEventListener("resize", fitNav); window.addEventListener("load", fitNav); // đo lại khi logo đã tải xong
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
 
   // ----- Footer -----
@@ -86,7 +86,12 @@
     var k = el.getAttribute("data-cfg"), v = k.split(".").reduce(function (o, p) { return o ? o[p] : ""; }, C);
     el.textContent = v || "";
   });
-  $$("[data-href=releases]").forEach(function (a) { a.href = releasesUrl; });
+  // ----- Link tải do người quản trị gán (Cài đặt web) -----
+  function web(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  function linksOf(r) { return ((r && r.links) || []).filter(function (l) { return web(l.url); }); }
+  function dlButton(l, r, text) { return '<a class="btn btn-primary" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(text || l.name || "Tải " + r.version) + "</a>"; }
+  if (web(C.downloadUrl)) $$('a.btn[href$="tai-ve.html"],a.cta').forEach(function (a) { a.href = C.downloadUrl; a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-href=releases]").forEach(function (a) { a.href = web(C.releasesUrl) || releasesUrl; });
   $$("[data-href=repo]").forEach(function (a) { a.href = repoUrl; });
 
   // ----- Mô phỏng bảng điều khiển (trang chủ) -----
@@ -107,7 +112,12 @@
   if (dl) {
     var status = $("#dl-status");
     function fmt(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
-    fetch("https://api.github.com/repos/" + C.githubOwner + "/" + C.githubRepo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    var log = C.changelog || [], cur = log.filter(function (r) { return r.version === C.latestVersion; })[0] || log[0], given = linksOf(cur);
+    if (given.length) {
+      $("#dl-version").textContent = cur.version; $("#dl-date").textContent = cur.date || C.latestDate;
+      dl.innerHTML = given.map(function (l) { var n = l.name || "PTK " + cur.version; return '<li data-name="' + esc(n.toLowerCase()) + '"><span class="n">' + esc(n) + "</span>" + dlButton(l, cur, "Tải") + "</li>"; }).join("");
+      status.textContent = "";
+    } else fetch("https://api.github.com/repos/" + C.githubOwner + "/" + C.githubRepo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rel) {
         $("#dl-version").textContent = rel.tag_name || rel.name || C.latestVersion;
@@ -121,13 +131,17 @@
         filterAssets();
       })
       .catch(function () {
-        status.innerHTML = 'Chưa đọc được danh sách file tự động. Bấm <a href="' + releasesUrl + '/latest" target="_blank" rel="noopener">mở trang tải trên GitHub</a> để tải phiên bản mới nhất.';
+        status.innerHTML = 'Chưa có file tải cho phiên bản này. Vui lòng quay lại sau hoặc <a href="' + root + 'lien-he.html">liên hệ</a> để nhận file.';
       });
     var chosen = "";
+    function fits(n, y) { // tên không ghi năm thì hợp mọi đời; "2015-2020" hiểu là cả khoảng
+      var years = n.match(/20[12]\d/g); if (!y || !years) return true;
+      return years.indexOf(y) >= 0 || (n.match(/20[12]\d\s*[-–]\s*20[12]\d/g) || []).some(function (g) { var p = g.match(/20[12]\d/g); return p[0] <= y && y <= p[1]; });
+    }
     function filterAssets() {
       $$("#dl-assets li").forEach(function (li) {
         var n = li.getAttribute("data-name") || "";
-        li.classList.toggle("hide", !!chosen && n.indexOf(chosen) < 0 && n.indexOf("all") < 0 && n.indexOf("setup") < 0);
+        li.classList.toggle("hide", !fits(n, chosen));
       });
     }
     $$(".chooser button").forEach(function (b) {
@@ -145,7 +159,8 @@
     tl.innerHTML = C.changelog.map(function (r, i) {
       return '<article class="rel' + (i === 0 ? " latest" : "") + '"><header><h3>' + esc(r.version) + "</h3><time>" + esc(r.date) + "</time>" +
         (r.tag ? '<span class="badge">' + esc(r.tag) + "</span>" : "") + "</header><ul>" +
-        r.items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></article>";
+        (r.items || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+        (linksOf(r).length ? '<p class="rel-dl">' + linksOf(r).map(function (l) { return dlButton(l, r); }).join("") + "</p>" : "") + "</article>";
     }).join("");
   }
 

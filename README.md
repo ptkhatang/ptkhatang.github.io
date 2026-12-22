@@ -53,6 +53,16 @@ Nút **Đăng nhập** ở menu và chân trang. Sau khi đăng nhập có thanh
 Ai có mã đều sửa được website **và file cài trong Releases của cùng kho**. Không ghi mã vào bất kỳ file nào.
 Khi cần thu hồi quyền, vào lại trang trên và xoá mã.
 
+## Gán link tải
+
+Vào **Đăng nhập → Cài đặt web**:
+
+- **Phiên bản phần mềm** → ở từng phiên bản bấm **+ Thêm link tải**, nhập tên nút và link (Google Drive, OneDrive, GitHub…). Link hiện thành nút ở trang Phiên bản; link của phiên bản mới nhất hiện cả ở trang Tải về. Ghi năm trong tên nút (`AutoCAD 2020`, `AutoCAD 2015-2020`) để khách lọc theo đời AutoCAD.
+- **Nút tải về** → link chung cho mọi nút Tải về. Để trống thì nút mở trang Tải về.
+- Muốn một nút riêng trong trang đi nơi khác: **Sửa trang này** → bấm vào nút → **Liên kết**.
+
+Khi phiên bản mới nhất có link gán tay, trang Tải về dùng link đó thay cho GitHub Releases.
+
 ## Phát hành phiên bản mới (GitHub Releases)
 
 1. Trong kho, vào **Releases → Draft a new release**.

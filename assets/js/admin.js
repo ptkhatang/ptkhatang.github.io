@@ -527,12 +527,27 @@
       function bind(label, o, k, help) { var i = inp(o[k]); gets.push(function () { o[k] = i.value.trim(); }); return field(label, i, help); }
       function color(label, k, def) { var i = h("input", { type: "color" }); i.value = c.theme[k] || def; gets.push(function () { if (i.value !== def) c.theme[k] = i.value; else delete c.theme[k]; }); return field(label, i); }
       function set(name) { var g = h("fieldset", {}, h("legend", { text: name })); g.append.apply(g, [].slice.call(arguments, 1)); return g; }
+      function links(r) { // các nút tải của một phiên bản
+        var box = h("div", { class: "ptk-links" });
+        (r.links || []).forEach(function (l, i) {
+          function f(k, p) { var x = inp(l[k], { placeholder: p, "aria-label": p, oninput: function () { l[k] = x.value.trim(); } }); return x; }
+          box.append(h("div", { class: "ptk-row" }, f("name", "Tên nút, ví dụ AutoCAD 2020"), f("url", "Link tải https://…"), b("Bỏ", "Bỏ link này", function () { r.links.splice(i, 1); draw(); }, "ptk-danger")));
+        });
+        box.append(b("+ Thêm link tải", "Thêm nút tải cho phiên bản này", function () { (r.links = r.links || []).push({ name: "", url: "" }); draw(); }));
+        return box;
+      }
+      function webLink(v, what) {
+        v = (v || "").trim(); if (!v) return "";
+        if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = "https://" + v;
+        try { if (/^https?:$/.test(new URL(v).protocol)) return v; } catch (e) { }
+        throw new Error("Link của " + what + " chưa đúng. Hãy chép lại địa chỉ bắt đầu bằng https://");
+      }
       function draw() {
         logs.textContent = "";
         c.changelog.forEach(function (r, i) {
           function f(k, p) { var x = inp(r[k], { placeholder: p, "aria-label": p, oninput: function () { r[k] = x.value.trim(); } }); return x; }
           var it = h("textarea", { rows: 3, "aria-label": "Nội dung, mỗi dòng một ý", placeholder: "Mỗi dòng một ý", oninput: function () { r.items = it.value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean); } }); it.value = (r.items || []).join("\n");
-          logs.append(h("div", { class: "ptk-log" }, h("div", { class: "ptk-row" }, f("version", "Phiên bản"), f("date", "Ngày"), f("tag", "Nhãn"), b("Xoá", "", function () { c.changelog.splice(i, 1); draw(); }, "ptk-danger")), it));
+          logs.append(h("div", { class: "ptk-log" }, h("div", { class: "ptk-row" }, f("version", "Phiên bản"), f("date", "Ngày"), f("tag", "Nhãn"), b("Xoá", "", function () { c.changelog.splice(i, 1); draw(); }, "ptk-danger")), it, links(r)));
         });
       }
       draw();
@@ -540,12 +555,19 @@
         set("Chung", bind("Tên hiển thị", c, "productName"), bind("Mô tả ở chân trang", c, "footerText", "Để trống để dùng câu mặc định."), field("Logo", logoFile, c.logo ? "Đang dùng logo riêng." : "Để trống để giữ logo hiện tại."), c.logo ? check(noLogo, "Dùng lại logo mặc định") : ""),
         set("Màu sắc", color("Màu nhấn (nút bấm)", "accent", "#f0892a"), color("Màu nền đậm", "ink", "#0d1e2f")),
         set("Liên hệ", bind("Người phụ trách", c.contact, "author"), bind("Email", c.contact, "email"), bind("Điện thoại", c.contact, "phone"), bind("Số Zalo", c.contact, "zalo"), bind("Trang Facebook", c.contact, "facebook"), bind("Kênh YouTube", c.contact, "youtube")),
+        set("Nút tải về", bind("Link cho các nút Tải về", c, "downloadUrl", "Áp dụng cho nút Tải về trên menu và trong các trang. Để trống thì nút mở trang Tải về, nơi hiện các link của phiên bản mới nhất."), bind("Link cho nút xem tất cả bản phát hành", c, "releasesUrl", "Ví dụ thư mục Google Drive. Để trống thì mở GitHub Releases.")),
         set("Phiên bản phần mềm", bind("Phiên bản mới nhất", c, "latestVersion"), bind("Ngày phát hành", c, "latestDate"), b("+ Thêm phiên bản vào lịch sử", "", function () { c.changelog.unshift({ version: "", date: new Date().toLocaleDateString("vi-VN"), items: [] }); draw(); }), logs)
       ), { text: "Lưu và đăng", run: function () {
         gets.forEach(function (g) { g(); });
         ["facebook", "youtube"].forEach(function (k) { var v = c.contact[k], u = safeUrl(v); if (v && !/^https?:/i.test(u)) throw new Error("Liên kết " + k + " phải bắt đầu bằng https://"); c.contact[k] = u; });
         c.contact.zalo = c.contact.zalo.replace(/\D/g, "");
         c.changelog = c.changelog.filter(function (r) { return r.version; });
+        c.downloadUrl = webLink(c.downloadUrl, "nút Tải về"); c.releasesUrl = webLink(c.releasesUrl, "nút xem tất cả bản phát hành");
+        c.changelog.forEach(function (r) {
+          if (!r.links) return;
+          r.links.forEach(function (l) { l.url = webLink(l.url, r.version); if (l.name && !l.url) throw new Error("Nút “" + l.name + "” của " + r.version + " chưa có link tải."); });
+          r.links = r.links.filter(function (l) { return l.url; }); if (!r.links.length) delete r.links;
+        });
         if (noLogo.checked) delete c.logo;
         return (logoFile.files[0] ? shrink(logoFile.files[0]) : Promise.resolve(null)).then(function (f) {
           var up = f ? [pending[hold(f)]] : []; if (f) c.logo = up[0].path;

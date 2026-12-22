@@ -50,3 +50,5 @@ body.ptk-admin .to-top{bottom:90px}
 .ptk-dialog fieldset{border:0;border-bottom:1px solid var(--line);padding:0 0 8px;margin:0 0 16px}
 .ptk-dialog legend{font-weight:800;color:var(--ink);margin-bottom:10px;padding:0}
 @media (max-width:700px){#ptk-bar{padding:8px;gap:6px;max-height:42vh;overflow:auto}.ptk-row{flex-wrap:wrap}body.ptk-editing{padding-bottom:44vh}}
+
+.ptk-links{margin-top:6px}
