@@ -279,7 +279,7 @@
     sel = el; if (el) el.classList.add("ptk-sel");
     place();
   }
-  var ITEM = "img,figure,.btn,.card,.mod,.note,.c-item,.feature-block,.pill,tr,details,li,.pal-group,.stats>div,.prose>*,.ptk-text>*,.wrap>*,.grid-2>*,.grid-3>*,.ptk-cols>*";
+  var ITEM = "img,figure,.btn,.card,.mod,.note,.c-item,.feature-block,.pill,tr,details,li,.pal-group,.stats>div,.prose>*,.ptk-text>*,.wrap>*,.grid-2>*,.grid-3>*,.ptk-cols>*,.module-top>*,.feature-block>*";
   function pick(t) {
     var el = t.closest(ITEM);
     if (el && main.contains(el)) return el;
@@ -405,7 +405,7 @@
   function place() {
     if (!frame) return;
     var on = editing && sel && main.contains(sel); frame.hidden = !on; if (!on) return;
-    var r = sel.getBoundingClientRect(), max = document.documentElement.clientWidth - 8, l = Math.max(8, r.left), w = Math.min(max, r.right) - l;
+    var r = sel.getBoundingClientRect(), max = document.documentElement.clientWidth - 12, l = Math.max(12, r.left), w = Math.min(max, r.right) - l;
     frame.style.left = l + scrollX + "px"; frame.style.top = r.top + scrollY + "px"; frame.style.width = w + "px"; frame.style.height = r.height + "px";
     frame.classList.toggle("ptk-nosize", sel.matches(ROWS));
     grip.style.top = Math.min(Math.max(0, 80 - r.top), Math.max(0, r.height - 30)) - 14 + "px"; // luôn thấy nút cầm dù khối cao hơn màn hình
@@ -471,34 +471,66 @@
     });
   }
   function dragUnit(s) {
+    var only = s.parentNode === main && s.matches(".ptk-block") && s.children.length === 1 && s.firstElementChild; // khối tự thêm: kéo nội dung, không kéo cả dải ngang
+    if (only && only.matches(".wrap") && only.children.length === 1) s = only.firstElementChild;
     s = s.matches("img,.ptk-embed") && s.closest("figure") || s;
     if (s.matches(ROWS) && !s.closest(".toc")) return s;
     for (var z; s.parentNode !== main && (z = s.parentNode.closest(FIXED)) && main.contains(z);) s = z;
     return s;
   }
   function topOf(t) { while (t && t.parentNode !== main) t = t.parentNode; return t; }
+  // Tìm chỗ thả: đi từ khối ngoài vào khối trong; sát mép thì đặt cạnh khối ngoài, còn lại đặt vào bên trong
+  var TEXT = "p,h1,h2,h3,h4,h5,h6,a,span,b,i,em,strong,figcaption,summary,code";
   function findDrop(s, x, y) {
-    var t = document.elementFromPoint(x, y), inl = s.matches(INLINE), el, r, z;
+    var t = document.elementFromPoint(x, y), inl = s.matches(INLINE), small = inl || s.matches("figure"), el, r, z, i, e;
     if (!t || t === main || !main.contains(t)) return null;
     if (s.contains(t)) return { self: true };
     if (s.parentNode === main) return side(topOf(t), y, "y");
     if (s.matches(ROWS)) { for (el = t; el !== main && el.parentNode !== s.parentNode;) el = el.parentNode; return el === main ? null : side(el, across(el) ? x : y, across(el) ? "x" : "y"); }
     var sec = topOf(t); r = sec.getBoundingClientRect();
     if (y - r.top < 16 || r.bottom - y < 16) return side(sec, y, "y", true);
-    el = pick(t);
-    while ((z = el.parentNode !== main && el.parentNode.closest(FIXED + ",table,ul,ol,details,.c-item,.stats")) && main.contains(z)) el = z;
-    if (!inl) while (el !== main && (z = el.parentNode.closest("p,h1,h2,h3,h4,h5,h6,a,span,b,figcaption,summary")) && main.contains(z)) el = z;
-    if (el.contains(s) && el !== sec && !s.parentNode.contains(el)) el = nearest(s.parentNode, s, y) || el;
-    if (el === sec) { el = nearest(sec.querySelector(".wrap") || sec, s, y); if (!el) return side(sec, y, "y", true); }
-    if (el === s || el.contains(s)) return { self: true };
-    if (across(el)) return side(el, x, "x");
-    r = el.getBoundingClientRect(); // thả sát mép trái/phải của một khối: xếp hai khối cạnh nhau
+    var solid = FIXED + ",table,ul,ol,details,figure,.c-item,.stats,.btn,.pill" + (small ? "" : ",.card,.mod,.note"); // không thả vào bên trong các khối này
+    var box = t.closest(".wrap"), list = [], up = []; if (!box || !main.contains(box)) box = sec;
+    for (e = t; e !== box; e = e.parentNode) up.unshift(e);
+    for (i = 0; i < up.length; i++) {
+      e = up[i]; if (e.parentNode.matches(TEXT) && !(inl && e.matches("img,.btn,.pill") && !e.parentNode.matches("a"))) break;
+      list.push(e); if (e.matches(solid)) break;
+    }
+    for (i = 0; i < list.length; i++) {
+      el = list[i]; r = el.getBoundingClientRect(); var last = i === list.length - 1;
+      if (last) break;
+      if (across(el)) { z = Math.min(70, r.width * .14); if (x - r.left < z || r.right - x < z) return cell(el, x, s); }
+      else if (y - r.top < 8 || r.bottom - y < 8) return side(el, y, "y");
+    }
+    el = list.length ? list[list.length - 1] : box;
+    if (el === box || (el === t && !el.matches(solid + "," + TEXT) && el.children.length)) { // đang ở khoảng trống của một khối chứa
+      e = nearest(el, s, x, y); if (!e) return el.contains(s) ? { self: true } : el === box ? side(sec, y, "y", true) : side(el, y, "y");
+      if (across(e)) return cell(e, x, s);
+      r = e.getBoundingClientRect(); z = inner(el);
+      if (!inl && y > r.top - 12 && y < r.bottom + 12) { // cạnh một khối hẹp: lấp khoảng trống bên trái/phải
+        if (x > r.right + 10 && z.left + z.width - r.right > 140) return { el: e, after: true, axis: "x", cols: true, area: [r.right + 12, r.top, z.left + z.width - r.right - 12, r.height] };
+        if (x < r.left - 10 && r.left - z.left > 140) return { el: e, after: false, axis: "x", cols: true, area: [z.left, r.top, r.left - z.left - 12, r.height] };
+      }
+      return side(e, y, "y");
+    }
+    if (el === s || (el.contains(s) && el.children.length === 1)) return { self: true };
+    if (across(el)) return cell(el, x, s);
+    r = el.getBoundingClientRect(); // sát mép trái/phải của một khối: xếp hai khối cạnh nhau
     if (!inl && !el.matches(INLINE) && innerWidth > 900 && r.width > 320 && (x - r.left < r.width * .16 || r.right - x < r.width * .16)) return { el: el, after: x > r.left + r.width / 2, axis: "x", cols: true };
     return side(el, y, "y");
   }
-  function nearest(p, s, y) {
-    return [].filter.call(p.children, function (c) { return c !== s && !c.contains(s) && c.offsetHeight; }).sort(function (a, b) { return gap(a) - gap(b); })[0];
-    function gap(c) { var r = c.getBoundingClientRect(); return y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0; }
+  function cell(el, x, s) { // cạnh một khối trong lưới; nếu ô kế bên đang trống thì tô cả ô
+    var to = side(el, x, "x"), g = columns(el.parentNode); if (!g || g.n < 2) return to;
+    var c = getComputedStyle(el.parentNode).gridTemplateColumns.split(" ").map(px), P = inner(el.parentNode), r = el.getBoundingClientRect(), l = P.left, k = 0;
+    if (to.after) for (; k < c.length && l < r.right - 2; k++) l += c[k] + g.gap; else for (; k < c.length && l + c[k] + g.gap < r.left - 2; k++) l += c[k] + g.gap;
+    if (k >= c.length || (!to.after && l > r.left - 10)) return to;
+    var used = [].some.call(el.parentNode.children, function (o) { var q = o.getBoundingClientRect(); return o !== s && o !== el && q.left < l + c[k] - 5 && q.right > l + 5 && q.top < r.bottom - 5 && q.bottom > r.top + 5; });
+    if (!used) to.area = [l, r.top, c[k], r.height];
+    return to;
+  }
+  function nearest(p, s, x, y) {
+    return [].filter.call(p.children, function (c) { return c !== s && c.offsetHeight; }).sort(function (a, b) { return far(a) - far(b); })[0];
+    function far(c) { var r = c.getBoundingClientRect(), dy = Math.max(r.top - y, y - r.bottom, 0), dx = Math.max(r.left - x, x - r.right, 0); return dy * 4 + dx; }
   }
   function across(el) { // các khối cùng cấp có đang xếp ngang không
     var c = getComputedStyle(el.parentNode), g = columns(el.parentNode);
@@ -519,6 +551,7 @@
       to = findDrop(s, x, y); shift = to && to.self && Math.abs(y - y0 + scrollY - scroll0) < 60 ? shiftTo(s, x - x0) : null; dropMark.hidden = true;
       if (shift) return mark(shift.left, shift.r.top, shift.r.width, shift.r.height, true);
       if (!to || to.self) return;
+      if (to.area) return mark(to.area[0], to.area[1], to.area[2], to.area[3], true);
       var r = to.el.getBoundingClientRect();
       if (to.axis === "x") mark((to.after ? r.right + 4 : r.left - 8), r.top, 4, r.height); else mark(Math.max(0, r.left), (to.after ? r.bottom + 2 : r.top - 6), r.width, 4);
     }
