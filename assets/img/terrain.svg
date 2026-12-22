@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-label="Mô hình TIN và đường đồng mức">
+<rect width="320" height="150" fill="#f3f6f1"/>
+<g stroke="#9fc3ab" stroke-width="1" fill="none">
+<path d="M20 120 L70 40 L120 100 Z M70 40 L160 30 L120 100 Z M160 30 L200 95 L120 100 Z M160 30 L250 45 L200 95 Z M250 45 L300 110 L200 95 Z M20 120 L120 100 L90 140 Z M120 100 L200 95 L170 140 Z M200 95 L300 110 L260 140 Z M120 100 L170 140 L90 140 Z M200 95 L260 140 L170 140 Z"/>
+</g>
+<g fill="none" stroke-width="2" stroke-linecap="round">
+<path d="M35 112 C70 70,110 80,150 62 S230 60,285 98" stroke="#3d8f5f"/>
+<path d="M55 128 C95 95,125 102,160 86 S235 82,280 120" stroke="#3d8f5f" opacity=".75"/>
+<path d="M85 92 C110 60,135 58,160 48 S215 52,240 62" stroke="#3d8f5f" opacity=".55"/>
+<path d="M120 62 C140 45,170 40,205 47" stroke="#2c6b46" stroke-width="2.6"/>
+</g>
+<g fill="#0d1e2f" font-family="Consolas,monospace" font-size="9">
+<circle cx="70" cy="40" r="2.6"/><text x="74" y="36">12.45</text>
+<circle cx="160" cy="30" r="2.6"/><text x="164" y="26">14.10</text>
+<circle cx="250" cy="45" r="2.6"/><text x="254" y="41">13.62</text>
+<circle cx="120" cy="100" r="2.6"/><text x="96" y="96">10.08</text>
+<circle cx="200" cy="95" r="2.6"/><text x="204" y="91">10.75</text>
+</g>
+<path d="M150 116 l14 6 l-14 6" fill="none" stroke="#2b7fc0" stroke-width="2"/><path d="M128 122 h34" stroke="#2b7fc0" stroke-width="2"/>
+</svg>

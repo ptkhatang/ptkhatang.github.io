@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTK Hạ Tầng — Thiết kế hạ tầng kỹ thuật trên AutoCAD</title>
+<meta name="description" content="PTK Hạ Tầng: bộ công cụ chạy trong AutoCAD cho kỹ sư hạ tầng kỹ thuật — địa hình, san nền, thoát nước và đường giao thông. Hỗ trợ AutoCAD 2015–2027.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home" data-root="">
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Plugin AutoCAD · Hạ tầng kỹ thuật</span>
+      <h1>Thiết kế hạ tầng <em>nhanh hơn</em>, ngay trong bản vẽ AutoCAD</h1>
+      <p class="lead">PTK Hạ Tầng gom trọn quy trình của kỹ sư hạ tầng vào một bảng điều khiển: dựng mô hình địa hình, tính san nền, thiết kế thoát nước và thiết kế đường — rồi xuất khối lượng ra Excel, Word chỉ với vài cú nhấp.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tai-ve.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Tải phiên bản <span data-cfg="latestVersion"></span></a>
+        <a class="btn btn-ghost" href="huong-dan.html">Xem hướng dẫn sử dụng</a>
+      </div>
+      <div class="hero-meta">
+        <span>Hỗ trợ <b>AutoCAD 2015 – 2027</b></span>
+        <span><b>4</b> phân hệ chính</span>
+        <span><b>150+</b> lệnh &amp; phím tắt</span>
+      </div>
+    </div>
+
+    <div class="palette" aria-label="Mô phỏng bảng điều khiển PTK trong AutoCAD">
+      <div class="palette-title"><span>SNPTK — BẢNG ĐIỀU KHIỂN</span><i><b></b><b></b><b></b></i></div>
+      <div class="palette-tabs" role="tablist">
+        <button role="tab" aria-selected="true">Địa hình</button>
+        <button role="tab" aria-selected="false">San nền</button>
+        <button role="tab" aria-selected="false">Thoát nước</button>
+        <button role="tab" aria-selected="false">Đường</button>
+        <button role="tab" aria-selected="false">Tài khoản</button>
+      </div>
+      <div class="palette-body">
+        <div class="palette-pane">
+          <div class="pal-group"><h5>0. KHỞI TẠO MÔ HÌNH</h5><div class="pal-btns"><span>LAYER CDTN</span><span>LAYER CDTK</span><span>LỖ THỦNG</span><span>ĐƯỜNG BAO</span><span class="wide">RẢI ĐIỂM TRẮC ĐỊA (CSV / TXT / EXCEL)</span></div></div>
+          <div class="pal-group"><h5>1. TẠO MÔ HÌNH - BMHD</h5><div class="pal-btns"><span class="wide hot">TẠO / CẬP NHẬT MÔ HÌNH - BMHD</span></div></div>
+          <div class="pal-group"><h5>3. ĐƯỜNG ĐỒNG MỨC - CFT</h5><div class="pal-btns"><span class="wide">TẠO ĐƯỜNG ĐỒNG MỨC - CFT</span></div></div>
+          <div class="pal-group"><h5>4. CHỨC NĂNG PHỤ</h5><div class="pal-btns"><span>NDM</span><span>HNC</span><span>VẼ MẶT CẮT - MCN</span><span>GOOGLE MAP</span></div></div>
+        </div>
+        <div class="palette-pane" hidden>
+          <div class="pal-group"><h5>1. VẼ Ô LƯỚI SAN NỀN</h5><div class="pal-btns"><span class="wide hot">VẼ Ô LƯỚI - VOL</span></div></div>
+          <div class="pal-group"><h5>2. GỘP Ô LƯỚI</h5><div class="pal-btns"><span>GỘP TỰ ĐỘNG - GOL</span><span>GỘP THỦ CÔNG</span></div></div>
+          <div class="pal-group"><h5>3. TÍNH KHỐI LƯỢNG SAN NỀN</h5><div class="pal-btns"><span class="wide">TÍNH SAN NỀN - KHỐI LƯỢNG</span></div></div>
+          <div class="pal-group"><h5>4. PHÂN LỚP ĐẤT · 5. TALUY</h5><div class="pal-btns"><span>CHẠY PHÂN LỚP</span><span>VẼ TALUY</span></div></div>
+          <div class="pal-group"><h5>6. TỔNG HỢP / XUẤT KHỐI LƯỢNG</h5><div class="pal-btns"><span class="wide">XUẤT SANG EXCEL</span></div></div>
+        </div>
+        <div class="palette-pane" hidden>
+          <div class="pal-group"><h5>0. TIM TUYẾN</h5><div class="pal-btns"><span>VẼ TIM TUYẾN</span><span>GÁN TIM TUYẾN</span></div></div>
+          <div class="pal-group"><h5>1. HỐ GA &amp; ĐOẠN CỐNG</h5><div class="pal-btns"><span>RẢI HỐ GA</span><span>THIẾT KẾ</span><span>THÔNG SỐ HG</span><span>CẬP NHẬT TUYẾN</span></div></div>
+          <div class="pal-group"><h5>3. THỦY LỰC</h5><div class="pal-btns"><span>GÁN DIỆN TÍCH FTC + C</span><span class="hot">TỰ ĐỘNG THIẾT KẾ</span></div></div>
+          <div class="pal-group"><h5>4. TRẮC DỌC / NGANG</h5><div class="pal-btns"><span>VẼ TRẮC DỌC</span><span>VẼ MẶT CẮT NGANG</span></div></div>
+        </div>
+        <div class="palette-pane" hidden>
+          <div class="pal-group"><h5>01 Tim tuyến và bình đồ</h5><div class="pal-btns"><span>Vẽ tim mới</span><span>Gán tim</span></div></div>
+          <div class="pal-group"><h5>02 Bố trí và cập nhật cọc</h5><div class="pal-btns"><span>Rải cọc</span><span>Chèn cọc</span></div></div>
+          <div class="pal-group"><h5>03 Trắc dọc và đường đỏ</h5><div class="pal-btns"><span>Vẽ trắc dọc</span><span class="hot">Vẽ đỏ cao độ/dốc</span></div></div>
+          <div class="pal-group"><h5>04–05 MCĐH · Trắc ngang &amp; khối lượng</h5><div class="pal-btns"><span>Tạo MCĐH</span><span>Xuất MCN</span><span>Xuất Excel tuyến</span><span>Word toàn tuyến</span></div></div>
+        </div>
+        <div class="palette-pane" hidden>
+          <div class="pal-group"><h5>1. ĐĂNG KÝ / ĐĂNG NHẬP</h5><div class="pal-btns"><span class="wide">Mã License: PTK-••••-••••</span><span>COPY</span><span class="hot">ĐĂNG KÝ</span></div></div>
+          <div class="pal-group"><h5>2. CẬP NHẬT PHIÊN BẢN</h5><div class="pal-btns"><span class="wide">KIỂM TRA &amp; CẬP NHẬT PHIÊN BẢN</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">4 phân hệ chính</span>
+      <h2>Một bảng điều khiển — trọn bộ công việc hạ tầng</h2>
+      <p>Mỗi phân hệ là một tab trên bảng điều khiển PTK, các bước được đánh số theo đúng trình tự làm hồ sơ. Bấm vào từng phân hệ để xem chi tiết.</p>
+    </div>
+    <div class="modules">
+      <a class="mod terrain" href="chuc-nang/dia-hinh.html">
+        <div class="art"><img src="assets/img/terrain.svg" alt=""></div>
+        <div class="body"><span class="num">PHÂN HỆ 01</span><h3>Địa hình</h3>
+        <p>Rải điểm trắc địa, dựng mô hình TIN, vẽ đường đồng mức, hướng nước chảy, mặt cắt, chèn ảnh bản đồ và vẽ hiện trạng từ ảnh vệ tinh.</p><span class="more">Xem chi tiết →</span></div>
+      </a>
+      <a class="mod grading" href="chuc-nang/san-nen.html">
+        <div class="art"><img src="assets/img/grading.svg" alt=""></div>
+        <div class="body"><span class="num">PHÂN HỆ 02</span><h3>San nền</h3>
+        <p>Chia ô lưới, gộp ô, tính khối lượng đào đắp, phân lớp đất, vẽ taluy giật cấp và xuất bảng khối lượng sang Excel.</p><span class="more">Xem chi tiết →</span></div>
+      </a>
+      <a class="mod drain" href="chuc-nang/thoat-nuoc.html">
+        <div class="art"><img src="assets/img/drainage.svg" alt=""></div>
+        <div class="body"><span class="num">PHÂN HỆ 03</span><h3>Thoát nước</h3>
+        <p>Tim tuyến mưa/thải, rải hố ga, thiết kế đoạn cống, tính thủy lực theo lưu vực, vẽ trắc dọc và mặt cắt đào cống.</p><span class="more">Xem chi tiết →</span></div>
+      </a>
+      <a class="mod road" href="chuc-nang/duong.html">
+        <div class="art"><img src="assets/img/road.svg" alt=""></div>
+        <div class="body"><span class="num">PHÂN HỆ 04</span><h3>Đường giao thông</h3>
+        <p>Tim tuyến, cọc, trắc dọc &amp; đường đỏ, mặt cắt điển hình, trắc ngang, khối lượng, nút giao và hoàn thiện bình đồ.</p><span class="more">Xem chi tiết →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker" style="color:var(--accent)">Vì sao chọn PTK</span>
+      <h2>Làm việc trong AutoCAD quen thuộc, không phải học phần mềm mới</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Một bảng điều khiển</h3><p>Mọi chức năng nằm trên một palette bên cạnh bản vẽ, xếp theo trình tự công việc. Không phải nhớ lệnh.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 15 2 2 4-4"/></svg></div><h3>Đối tượng CAD thuần</h3><p>Kết quả là Polyline, Text, Block, Hatch trên layer riêng — mở được ở mọi máy, không cần cài PTK để xem.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Xuất Excel &amp; Word</h3><p>Bảng khối lượng san nền, taluy, phân lớp, thủy lực, khối lượng đường và thuyết minh toàn tuyến xuất trực tiếp.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Cập nhật dây chuyền</h3><p>Sửa tim, sửa cọc, sửa cao độ trên nhãn — PTK đồng bộ lại trắc dọc, mặt cắt ngang và khối lượng liên quan.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div><h3>Phím tắt tuỳ chỉnh</h3><p>Mỗi nút có một lệnh gõ tương ứng. Đổi tên phím tắt theo thói quen trong cửa sổ Thiết lập phím tắt.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Cập nhật an toàn</h3><p>Kiểm tra phiên bản mới ngay trong phần mềm; bộ cập nhật kiểm tra mã băm và tự sao lưu bản cũ.</p></div>
+    </div>
+    <div style="margin-top:44px" class="stats">
+      <div><b>2015–2027</b><span>Các đời AutoCAD được hỗ trợ</span></div>
+      <div><b>4</b><span>Phân hệ: Địa hình · San nền · Thoát nước · Đường</span></div>
+      <div><b>150+</b><span>Lệnh, mỗi lệnh có phím tắt</span></div>
+      <div><b>Excel · Word</b><span>Xuất bảng khối lượng và thuyết minh</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Quy trình điển hình</span>
+      <h2>Từ số liệu khảo sát đến hồ sơ khối lượng</h2>
+    </div>
+    <ol class="flow">
+      <li><b>Nhập số liệu</b><span>Rải điểm trắc địa từ CSV/TXT/Excel hoặc dùng cao độ có sẵn trong bản vẽ.</span></li>
+      <li><b>Dựng mô hình</b><span>Tạo mô hình TIN tự nhiên (CDTN) và thiết kế (CDTK), vẽ đồng mức.</span></li>
+      <li><b>San nền</b><span>Chia ô lưới, tính đào đắp, phân lớp, taluy.</span></li>
+      <li><b>Thoát nước &amp; Đường</b><span>Hố ga, cống, thủy lực; tim tuyến, trắc dọc, trắc ngang.</span></li>
+      <li><b>Xuất hồ sơ</b><span>Bảng khối lượng Excel, thuyết minh Word, bản vẽ hoàn chỉnh.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Dùng thử PTK ngay hôm nay</h2><p>Tải bộ cài, cài đặt trong 5 phút, làm theo hướng dẫn từng bước.</p></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="tai-ve.html">Tải về</a><a class="btn btn-ghost" href="cai-dat.html">Hướng dẫn cài đặt</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

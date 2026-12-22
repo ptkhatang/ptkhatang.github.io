@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân hệ Đường giao thông — PTK Hạ Tầng</title>
+<meta name="description" content="Phân hệ Đường của PTK: tim tuyến, cọc, trắc dọc, đường đỏ, mặt cắt điển hình, trắc ngang, khối lượng Excel/Word, vuốt nối, nút giao và bình đồ.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="features" data-root="../" class="road-page">
+<main id="main">
+<div class="page-hero road"><div class="wrap">
+  <div class="crumbs"><a href="../index.html">Trang chủ</a> / <a href="../chuc-nang.html">Chức năng</a> / Đường giao thông</div>
+  <h1>Phân hệ 04 · Đường giao thông</h1>
+  <p>Thiết kế đường đô thị và đường nội bộ trọn gói: tim tuyến, cọc, trắc dọc, mặt cắt ngang, khối lượng, nút giao và bình đồ — tất cả được quản lý như một dự án.</p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="module-top">
+      <div>
+        <span class="kicker">Tổng quan</span>
+        <h2>Một dự án — nhiều tuyến — luôn đồng bộ</h2>
+        <p>Mỗi tim tuyến PTK lưu cọc, đường đỏ, mẫu mặt cắt điển hình (MCĐH) và bảng trắc dọc/trắc ngang mà nó quản lý. Sửa cao độ ngay trên nhãn cọc ở mặt bằng hay sửa tim, PTK cập nhật lại trắc dọc, MCN và khối lượng ở đúng vị trí cũ. Tham chiếu <b>TCVN 13592:2022</b> (đường đô thị) và <b>TCVN 4054:2005</b>.</p>
+        <div class="pill-row"><span class="pill">Cong nằm R</span><span class="pill">PVI &amp; cong đứng</span><span class="pill">MCĐH theo đoạn</span><span class="pill">Khối lượng theo vùng</span><span class="pill">Nút giao</span><span class="pill">Excel · Word</span></div>
+      </div>
+      <figure class="module-diagram"><img src="../assets/img/road.svg" alt="Mặt cắt ngang đường"><figcaption>Mặt cắt ngang: kết cấu mặt đường, hè, taluy và bảng cao độ</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="feature-block">
+      <div><span class="label">01</span><h3>Tim tuyến và bình đồ</h3></div>
+      <ul class="feat-list">
+        <li><b>Vẽ tim mới</b>Vẽ tim với tên tuyến và bán kính cong R tự chèn. <code>PTK_DUONG_VETIM</code></li>
+        <li><b>Gán tim</b>Gán Polyline có sẵn làm tim tuyến. <code>PTK_DUONG_GANTIM</code></li>
+        <li><b>Ghi kích thước</b>Ghi kích thước và yếu tố cong lên bình đồ. <code>PTK_DUONG_GHIKT</code></li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">02</span><h3>Bố trí và cập nhật cọc</h3></div>
+      <ul class="feat-list">
+        <li><b>Rải cọc · Chèn cọc</b>Rải cọc đều theo khoảng cách, chèn cọc tại vị trí bất kỳ. <code>PTK_DUONG_RAICOC</code> <code>PTK_DUONG_CHENCOC</code></li>
+        <li><b>Đọc cọc CAD · Khôi phục cọc</b>Đọc lại cọc sau khi sửa trên CAD; khôi phục hiển thị cọc. <code>PTK_DUONG_CAPNHATCOC</code></li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">03</span><h3>Trắc dọc và đường đỏ</h3></div>
+      <ul class="feat-list">
+        <li><b>Vẽ trắc dọc</b>Lấy cao độ tự nhiên từ mô hình TIN (chọn nguồn TN), ghi chênh cao TK – TN. <code>PTK_DUONG_VETD</code></li>
+        <li><b>Vẽ đỏ bằng điểm · cao độ/dốc</b>Vẽ đường đỏ bằng pick điểm hoặc nhập cao độ/độ dốc theo từng cọc. <code>PTK_DUONG_VEDO</code></li>
+        <li><b>Gán đường đỏ · PVI / cong đứng</b>Gán Polyline làm đường đỏ, bảng PVI và cong đứng. <code>PTK_DUONG_GANDO</code></li>
+        <li><b>Sửa dốc theo cọc · Ghi CĐTK mặt bằng</b>Sửa nhãn cọc ngay trên mặt bằng, ví dụ <code>C11 12.35</code> hoặc <code>C11 -1.5%</code>; TD và MCN tự cập nhật.</li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">04</span><h3>Mặt cắt điển hình và gán đoạn</h3></div>
+      <ul class="feat-list">
+        <li><b>Tạo / Sửa MCĐH</b>Thiết kế mẫu lòng đường, hè, dải phân cách, kết cấu áo đường, taluy, siêu cao. <code>PTK_DUONG_TAOMCDH</code></li>
+        <li><b>Gán mẫu theo khoảng cọc</b>Bảng gán: Tuyến – Mẫu – Cọc đầu – Cọc cuối; thêm, lưu, xoá đoạn gán.</li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">05</span><h3>Trắc ngang và khối lượng</h3></div>
+      <ul class="feat-list">
+        <li><b>Thiết lập · Xuất MCN</b>Cài đặt nét, khối lượng; chọn tỷ lệ, cao chữ, hướng xếp (đứng/ngang) rồi pick điểm đặt. <code>PTK_DUONG_XUATMCN</code></li>
+        <li><b>Khối lượng theo vùng (Region)</b>Chia vùng khối lượng trên MCN, khối lượng theo lý trình, kiểm tra lại diện tích.</li>
+        <li><b>Xuất Excel MCN · Excel tuyến · Word toàn tuyến</b>Bảng khối lượng từng mặt cắt, tổng hợp toàn tuyến và thuyết minh Word. <code>PTK_DUONG_XUATWORD</code></li>
+        <li><b>Liên kết đào cống</b>Trừ phần rãnh cống thoát nước trùng với nền đường.</li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">06</span><h3>Hoàn thiện mặt bằng</h3></div>
+      <ul class="feat-list">
+        <li><b>Vẽ biên từ MCN</b>Vẽ mép đường, bó vỉa, hè từ mặt cắt đã gán. <code>PTK_DUONG_VEMB</code></li>
+        <li><b>Vuốt nối khi đổi MCĐH</b>Nối mượt các mép khi hai MCĐH liền nhau khác bề rộng: dạng cong S hoặc thẳng, tỷ lệ vuốt 1:n, L tối thiểu.</li>
+        <li><b>Thiết kế nút giao</b>Bó vỉa, cao độ nút giao, khối lượng nút. <code>PTK_DUONG_NUTGIAO</code></li>
+        <li><b>Bình đồ tim tuyến</b>Quét tim + MCN + TD, vẽ lại biên cũ, ghi cao độ và đồng mức thiết kế lên bình đồ. <code>PTK_DUONG_THOATNUOC</code></li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">TIỆN ÍCH</span><h3>Quản lý dự án</h3></div>
+      <ul class="feat-list">
+        <li><b>Trung tâm dự án · Quản lý tuyến</b>Danh sách tuyến, kích hoạt tuyến, dựng lại toàn bộ. <code>PTK_DUONG_CORRIDOR</code></li>
+        <li><b>Kiểm tra dự án · Bước tiếp theo</b>Báo cáo tình trạng từng tuyến và gợi ý việc cần làm tiếp. <code>PTK_DUONG_KIEMTRADA</code></li>
+        <li><b>Rải lại toàn dự án · Cập nhật TD/MCN</b>Tính và thay thế toàn bộ TD/MCN đang quản lý trong bản vẽ.</li>
+        <li><b>Mở / Lưu cấu hình</b>Lưu toàn bộ thiết lập đường ra file để dùng lại cho dự án khác.</li>
+      </ul>
+    </div>
+    <div class="note warn"><b>Trách nhiệm thiết kế</b>Các thông số kỹ thuật (bề rộng, độ dốc, bán kính, tỷ lệ vuốt…) do người thiết kế kiểm tra và quyết định theo cấp đường và tiêu chuẩn áp dụng.</div>
+    <div class="pager"><a class="btn btn-line" href="thoat-nuoc.html">← Thoát nước</a><a class="btn btn-dark" href="../huong-dan.html#duong">Hướng dẫn sử dụng Đường</a><a class="btn btn-line" href="../chuc-nang.html">Tất cả chức năng →</a></div>
+  </div>
+</section>
+</main>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

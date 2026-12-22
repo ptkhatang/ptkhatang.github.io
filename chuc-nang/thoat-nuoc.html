@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân hệ Thoát nước — PTK Hạ Tầng</title>
+<meta name="description" content="Phân hệ Thoát nước của PTK: tim tuyến, hố ga, đoạn cống, tính thủy lực theo TCVN 7957:2023, trắc dọc và mặt cắt đào cống.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="features" data-root="../" class="drain-page">
+<main id="main">
+<div class="page-hero drain"><div class="wrap">
+  <div class="crumbs"><a href="../index.html">Trang chủ</a> / <a href="../chuc-nang.html">Chức năng</a> / Thoát nước</div>
+  <h1>Phân hệ 03 · Thoát nước</h1>
+  <p>Thiết kế mạng thoát nước mưa và nước thải: từ tim tuyến, hố ga, đoạn cống đến tính thủy lực, trắc dọc và mặt cắt đào cống.</p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="module-top">
+      <div>
+        <span class="kicker">Tổng quan</span>
+        <h2>Mạng cống thông minh, dữ liệu gắn theo từng hố ga</h2>
+        <p>Hố ga và đoạn cống là các block PTK mang dữ liệu (kích thước, độ dốc, vật liệu, cao độ, lưu vực). Khi tuyến thay đổi, bấm <b>Cập nhật / nội suy tuyến</b> là cao độ, khoảng cách và nhãn được tính lại. Thủy lực tham chiếu <b>TCVN 7957:2023</b> và <b>QCVN 07-2:2023/BXD</b>.</p>
+        <div class="pill-row"><span class="pill">Nước mưa / Nước thải</span><span class="pill">HG chính &amp; phụ</span><span class="pill">Lưu vực F, C</span><span class="pill">Tự động D – i – CĐTK</span><span class="pill">Excel &amp; Word</span></div>
+      </div>
+      <figure class="module-diagram"><img src="../assets/img/drainage.svg" alt="Trắc dọc cống thoát nước"><figcaption>Trắc dọc tuyến cống: hố ga, đường kính, độ dốc và bảng cao độ</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="feature-block">
+      <div><span class="label">BƯỚC 0</span><h3>Tim tuyến</h3></div>
+      <ul class="feat-list">
+        <li><b>VẼ TIM TUYẾN</b>Chọn loại mạng (Nước mưa / Nước thải), đặt tên tuyến và vẽ tim. <code>HTIM_PTK</code></li>
+        <li><b>GÁN TIM TUYẾN</b>Biến Polyline có sẵn thành tim tuyến PTK.</li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">BƯỚC 1</span><h3>Hố ga &amp; đoạn cống</h3></div>
+      <ul class="feat-list">
+        <li><b>RẢI HỐ GA</b>Rải hố ga dọc tim theo khoảng cách, kích thước B×L. <code>HRAIHOGA_PTK</code></li>
+        <li><b>ĐỔI HỐ GA</b>Chuyển trạng thái hố ga chính ↔ phụ.</li>
+        <li><b>THIẾT KẾ</b>Gán kích thước cống (D600, 2D600, B×H…), độ dốc, vật liệu cho đoạn cống. <code>HPIPE_PTK</code></li>
+        <li><b>THÔNG SỐ HG</b>Sửa cao độ, kích thước, chiều sâu từng hố ga. <code>HEDIT_HG_PTK</code></li>
+        <li><b>CẬP NHẬT / NỘI SUY TUYẾN</b>Tính lại toàn tuyến sau khi sửa. <code>HUPD_PTK</code></li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">BƯỚC 2</span><h3>Thể hiện &amp; dữ liệu mặt bằng</h3></div>
+      <ul class="feat-list">
+        <li><b>TẠO ĐƯỜNG GIÓNG</b>Đường gióng ghi chú từ hố ga ra bảng. <code>HPL_PTK</code></li>
+        <li><b>ĐIỀN THÔNG SỐ MB</b>Ghi kích thước, độ dốc, chiều dài cống lên mặt bằng. <code>HDULIEU_PTK</code></li>
+        <li><b>THỂ HIỆN / CẬP NHẬT CAO ĐỘ</b>Ghi cao độ nắp, đáy hố ga; cập nhật khi mô hình thay đổi. <code>HCOTE_PTK</code> <code>HCAODO_PTK</code></li>
+        <li><b>THỐNG KÊ SƠ BỘ · XUẤT CSV</b>Thống kê số lượng hố ga, chiều dài cống theo loại. <code>HTHGKE_PTK</code></li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">BƯỚC 3</span><h3>Thủy lực</h3></div>
+      <ul class="feat-list">
+        <li><b>GÁN DIỆN TÍCH F + C</b>Quét Polyline kín/Hatch lưu vực, nhập hệ số dòng chảy C; PTK tự nhận hố ga trong vùng và chia vùng ảnh hưởng. <code>FAREA_PTK</code></li>
+        <li><b>TỰ ĐỘNG THIẾT KẾ</b>Chọn hố ga hạ lưu, PTK tính lưu lượng, chọn đường kính D, độ dốc i, cao độ thiết kế và tự kiểm tra, liệt kê đoạn chưa đạt.</li>
+        <li><b>Thiết lập &amp; xuất thủy lực</b>Thông số mưa, nước thải (q đơn vị), tiêu chuẩn; xuất bảng tính thủy lực Excel / Word. <code>FSETUP_PTK</code> <code>FSTAT_PTK</code></li>
+      </ul>
+    </div>
+    <div class="feature-block">
+      <div><span class="label">BƯỚC 4</span><h3>Trắc dọc &amp; mặt cắt ngang cống</h3></div>
+      <ul class="feat-list">
+        <li><b>THIẾT LẬP TRẮC DỌC</b>Tỷ lệ ngang/đứng, cao chữ, cao hàng, đáy cống – HG, phủ tối thiểu, sâu tối đa.</li>
+        <li><b>VẼ TRẮC DỌC</b>Xuất trắc dọc hoàn chỉnh: đường mặt đất, đỉnh/đáy cống, hố ga, bảng số liệu.</li>
+        <li><b>THIẾT LẬP MẶT CẮT NGANG CỐNG</b>Taluy đào, khoảng hở đáy, gối cống, lớp lót, chiều dài ống — lưu thành mẫu theo từng loại cống.</li>
+        <li><b>VẼ MẶT CẮT NGANG</b>Mặt cắt đào cống và khối lượng đào/đắp/gối. <code>HMCN_PTK</code></li>
+      </ul>
+    </div>
+    <div class="note info"><b>Liên kết với tab Đường</b>Rãnh đào cống có thể liên kết với mặt cắt ngang đường để tính khối lượng đào chung/riêng không bị trùng.</div>
+    <div class="pager"><a class="btn btn-line" href="san-nen.html">← San nền</a><a class="btn btn-dark" href="../huong-dan.html#thoat-nuoc">Hướng dẫn sử dụng Thoát nước</a><a class="btn btn-line" href="duong.html">Đường →</a></div>
+  </div>
+</section>
+</main>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

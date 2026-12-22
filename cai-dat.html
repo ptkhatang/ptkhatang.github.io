@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài đặt — PTK Hạ Tầng</title>
+<meta name="description" content="Hướng dẫn cài đặt PTK Hạ Tầng vào AutoCAD: giải nén, NETLOAD, tự nạp khi khởi động, đăng ký và cập nhật.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="install" data-root="">
+<main id="main">
+<div class="page-hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Trang chủ</a> / Cài đặt</div>
+  <h1>Cài đặt PTK vào AutoCAD</h1>
+  <p>Khoảng 5 phút. Làm một lần, các lần sau PTK tự nạp khi mở AutoCAD và tự cập nhật trong phần mềm.</p>
+</div></div>
+
+<div class="wrap doc">
+<aside class="toc" aria-label="Mục lục">
+  <h4>Các bước</h4>
+  <ol>
+    <li><a href="#b1">1. Tải đúng gói</a></li>
+    <li><a href="#b2">2. Mở khoá &amp; giải nén</a></li>
+    <li><a href="#b3">3. Nạp vào AutoCAD</a></li>
+    <li><a href="#b4">4. Tự nạp khi khởi động</a></li>
+    <li><a href="#b5">5. Mở bảng &amp; đăng ký</a></li>
+    <li><a href="#b6">6. Cập nhật phiên bản</a></li>
+    <li><a href="#b7">Gỡ cài đặt</a></li>
+    <li><a href="#faq">Câu hỏi thường gặp</a></li>
+  </ol>
+</aside>
+<article class="prose">
+
+<h2 id="b1">1. Tải đúng gói theo phiên bản AutoCAD</h2>
+<p>Vào trang <a href="tai-ve.html">Tải về</a>, chọn năm AutoCAD của bạn. Mỗi đời AutoCAD dùng một nền tảng .NET khác nhau nên cần đúng gói:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>AutoCAD</th><th>Nền tảng</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td>2015 · 2016</td><td>.NET Framework 4.5</td><td></td></tr>
+<tr><td>2017 · 2018</td><td>.NET Framework 4.6</td><td></td></tr>
+<tr><td>2019 · 2020</td><td>.NET Framework 4.7</td><td></td></tr>
+<tr><td>2021 – 2024</td><td>.NET Framework 4.8</td><td></td></tr>
+<tr><td>2025</td><td>.NET 8</td><td></td></tr>
+<tr><td>2026</td><td>.NET 8 hoặc .NET 10</td><td>Bản 2026.1.1 trở về trước: .NET 8. Bản 2026.1.2 trở về sau: .NET 10. Xem ở <b>Help → About</b>.</td></tr>
+<tr><td>2027</td><td>.NET 10</td><td></td></tr>
+</tbody></table></div>
+
+<h2 id="b2">2. Mở khoá file và giải nén</h2>
+<ol class="steps">
+  <li>Chuột phải file <code>.zip</code> vừa tải → <b>Properties</b> → tích <b>Unblock</b> (nếu có) → <b>OK</b>. Bước này giúp Windows không chặn DLL tải từ Internet.</li>
+  <li>Giải nén vào một thư mục cố định, ví dụ <code>C:\PTK\</code>. <b>Không</b> để trong thư mục Downloads hay Desktop vì dễ bị xoá nhầm.</li>
+  <li>Trong thư mục phải có: <code>SanNenPTK.dll</code> (phần mềm), <code>settings.json</code> (cài đặt mặc định), <code>Thuvien.dwg</code> (thư viện block). Giữ chúng nằm cùng nhau.</li>
+</ol>
+
+<h2 id="b3">3. Nạp PTK vào AutoCAD (NETLOAD)</h2>
+<ol class="steps">
+  <li>Mở AutoCAD, gõ lệnh <span class="cmd">NETLOAD</span> rồi Enter.</li>
+  <li>Chọn file <code>C:\PTK\SanNenPTK.dll</code> → <b>Open</b>.</li>
+  <li>Nếu AutoCAD hỏi về file không nằm trong vị trí tin cậy, chọn <b>Always Load</b> (Luôn nạp).</li>
+  <li>Gõ <span class="cmd">SNPTK</span> — bảng điều khiển PTK hiện ra là thành công.</li>
+</ol>
+<div class="note info"><b>Thêm thư mục vào vị trí tin cậy (khuyến nghị)</b>Gõ <code>OPTIONS</code> → tab <b>Files</b> → <b>Trusted Locations</b> → <b>Add</b> → chọn <code>C:\PTK</code>. AutoCAD sẽ không hỏi lại mỗi lần nạp.</div>
+
+<h2 id="b4">4. Cho PTK tự nạp mỗi khi mở AutoCAD</h2>
+<ol class="steps">
+  <li>Gõ lệnh <span class="cmd">APPLOAD</span>.</li>
+  <li>Trong mục <b>Startup Suite</b> bấm <b>Contents…</b> → <b>Add…</b>.</li>
+  <li>Đổi loại file sang <b>.NET (*.dll)</b> (hoặc All files), chọn <code>C:\PTK\SanNenPTK.dll</code> → <b>Add</b> → <b>Close</b>.</li>
+  <li>Đóng và mở lại AutoCAD, gõ <span class="cmd">SNPTK</span> để kiểm tra.</li>
+</ol>
+<div class="note info"><b>Cách khác</b>Nếu không muốn dùng Startup Suite, có thể gõ <code>NETLOAD</code> mỗi lần mở AutoCAD.</div>
+
+<h2 id="b5">5. Mở bảng điều khiển và đăng ký</h2>
+<ol class="steps">
+  <li>Gõ <span class="cmd">SNPTK</span> (hoặc <span class="cmd">PTK_OPEN</span>). Kéo bảng điều khiển neo vào cạnh màn hình.</li>
+  <li>Lần đầu chạy, PTK tự cài bộ phím tắt (file PGP). Nếu dòng lệnh nhắc, gõ <span class="cmd">REINIT</span> → tích <b>PGP File</b> → OK.</li>
+  <li>Mở tab <b>Tài khoản</b> → bấm <span class="btnlabel">ĐĂNG KÝ</span>. Trạng thái chuyển sang đã đăng nhập là có thể dùng.</li>
+  <li>Bắt đầu với <a href="huong-dan.html">Hướng dẫn sử dụng</a>.</li>
+</ol>
+
+<h2 id="b6">6. Cập nhật phiên bản</h2>
+<p><b>Cách 1 – tự động (khuyến nghị):</b> trong AutoCAD, tab <b>Tài khoản</b> → <span class="btnlabel">KIỂM TRA &amp; CẬP NHẬT PHIÊN BẢN</span>. Lưu bản vẽ, đóng AutoCAD khi được nhắc; bộ cập nhật kiểm tra mã băm, sao lưu DLL cũ và thay DLL mới.</p>
+<p><b>Cách 2 – thủ công:</b> đóng AutoCAD, tải gói mới ở trang <a href="tai-ve.html">Tải về</a>, chép đè <code>SanNenPTK.dll</code> vào thư mục cài (giữ nguyên <code>settings.json</code> nếu bạn đã tuỳ chỉnh cài đặt), mở lại AutoCAD.</p>
+
+<h2 id="b7">Gỡ cài đặt</h2>
+<ol class="steps">
+  <li>Gõ <span class="cmd">APPLOAD</span> → <b>Startup Suite</b> → <b>Contents…</b> → chọn <code>SanNenPTK.dll</code> → <b>Remove</b>.</li>
+  <li>Đóng AutoCAD và xoá thư mục <code>C:\PTK</code>.</li>
+</ol>
+<p>Bản vẽ đã làm bằng PTK vẫn mở và in bình thường vì kết quả là đối tượng AutoCAD thuần (Polyline, Text, Block, Hatch).</p>
+
+<h2 id="faq">Câu hỏi thường gặp</h2>
+<details class="faq"><summary>NETLOAD báo lỗi "Cannot load assembly"</summary><div>Thường do tải sai gói (.NET không khớp đời AutoCAD) hoặc file bị Windows chặn. Kiểm tra lại bảng ở bước 1 và bước Unblock ở bước 2.</div></details>
+<details class="faq"><summary>Có chạy trên AutoCAD LT không?</summary><div>Không. AutoCAD LT không hỗ trợ plugin .NET. Cần AutoCAD bản đầy đủ hoặc các bộ dọc như Civil 3D, Map 3D (cùng năm phát hành).</div></details>
+<details class="faq"><summary>Một máy cài nhiều đời AutoCAD thì sao?</summary><div>Giải nén mỗi gói vào một thư mục riêng (vd. <code>C:\PTK\2020</code>, <code>C:\PTK\2025</code>) và nạp đúng DLL cho từng AutoCAD.</div></details>
+<details class="faq"><summary>Cài đặt của tôi có mất khi cập nhật không?</summary><div>Không. Bộ cập nhật chỉ thay file DLL; <code>settings.json</code> và thư viện <code>Thuvien.dwg</code> được giữ nguyên.</div></details>
+</article>
+</div>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

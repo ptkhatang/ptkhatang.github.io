@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn sử dụng — PTK Hạ Tầng</title>
+<meta name="description" content="Hướng dẫn sử dụng chi tiết PTK Hạ Tầng: Địa hình, San nền, Thoát nước, Đường, Tài khoản, Cài đặt, phím tắt và xử lý sự cố.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="guide" data-root="">
+<main id="main">
+<div class="page-hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Trang chủ</a> / Hướng dẫn sử dụng</div>
+  <h1>Hướng dẫn sử dụng</h1>
+  <p>Hướng dẫn từng bước cho tất cả chức năng của PTK Hạ Tầng. Dùng ô tìm kiếm bên trái để tìm nhanh một nút hoặc một lệnh.</p>
+</div></div>
+
+<div class="wrap doc">
+<aside class="toc" aria-label="Mục lục">
+  <input id="guide-search" type="search" placeholder="Tìm trong hướng dẫn… (vd: đồng mức)" aria-label="Tìm trong hướng dẫn">
+  <div id="search-info" aria-live="polite"></div>
+  <h4>Mục lục</h4>
+  <ol>
+    <li><a href="#bat-dau">1. Bắt đầu</a>
+      <ol><li><a href="#mo-bang">Mở bảng điều khiển</a></li><li><a href="#giao-dien">Giao diện &amp; quy ước</a></li></ol></li>
+    <li><a href="#tai-khoan">2. Tài khoản &amp; cập nhật</a></li>
+    <li><a href="#dia-hinh">3. Địa hình</a>
+      <ol><li><a href="#dh-khoi-tao">Khởi tạo mô hình</a></li><li><a href="#dh-diem-td">Rải điểm trắc địa</a></li><li><a href="#dh-bmhd">Tạo mô hình BMHD</a></li><li><a href="#dh-hieu-chinh">Hiệu chỉnh mô hình</a></li><li><a href="#dh-cft">Đường đồng mức</a></li><li><a href="#dh-phu">Chức năng phụ</a></li><li><a href="#dh-map">Bản đồ &amp; hiện trạng</a></li><li><a href="#dh-kiem-tra">Kiểm tra</a></li></ol></li>
+    <li><a href="#san-nen">4. San nền</a>
+      <ol><li><a href="#sn-oluoi">Vẽ ô lưới</a></li><li><a href="#sn-gop">Gộp ô lưới</a></li><li><a href="#sn-tinh">Tính khối lượng</a></li><li><a href="#sn-phanlop">Phân lớp đất</a></li><li><a href="#sn-taluy">Taluy</a></li><li><a href="#sn-xuat">Tổng hợp &amp; xuất</a></li></ol></li>
+    <li><a href="#thoat-nuoc">5. Thoát nước</a>
+      <ol><li><a href="#tn-tim">Tim tuyến</a></li><li><a href="#tn-hoga">Hố ga &amp; đoạn cống</a></li><li><a href="#tn-mb">Thể hiện mặt bằng</a></li><li><a href="#tn-thuyluc">Thủy lực</a></li><li><a href="#tn-tracdoc">Trắc dọc &amp; mặt cắt</a></li></ol></li>
+    <li><a href="#duong">6. Đường giao thông</a>
+      <ol><li><a href="#d-tim">Tim tuyến</a></li><li><a href="#d-coc">Cọc</a></li><li><a href="#d-tracdoc">Trắc dọc &amp; đường đỏ</a></li><li><a href="#d-mcdh">Mặt cắt điển hình</a></li><li><a href="#d-mcn">Trắc ngang &amp; khối lượng</a></li><li><a href="#d-hoanthien">Hoàn thiện mặt bằng</a></li><li><a href="#d-tienich">Tiện ích &amp; quản lý dự án</a></li></ol></li>
+    <li><a href="#cai-dat-chung">7. Tab Cài đặt</a></li>
+    <li><a href="#phim-tat">8. Phím tắt &amp; lệnh gõ</a></li>
+    <li><a href="#su-co">9. Xử lý sự cố</a></li>
+  </ol>
+</aside>
+
+<article class="prose">
+
+<h2 id="bat-dau">1. Bắt đầu</h2>
+<p>PTK là plugin chạy bên trong AutoCAD. Nếu chưa cài, xem trang <a href="cai-dat.html">Cài đặt</a> trước. Quy trình chung của một dự án hạ tầng trong PTK:</p>
+<ol class="steps">
+  <li><b>Địa hình:</b> đưa số liệu cao độ vào bản vẽ, dựng mô hình tự nhiên (CDTN) và thiết kế (CDTK).</li>
+  <li><b>San nền:</b> chia ô lưới, tính đào đắp, phân lớp, taluy, xuất Excel.</li>
+  <li><b>Thoát nước:</b> tim tuyến, hố ga, cống, thủy lực, trắc dọc.</li>
+  <li><b>Đường:</b> tim, cọc, trắc dọc, mặt cắt ngang, khối lượng, nút giao.</li>
+</ol>
+<p>Bạn có thể dùng riêng từng phân hệ; chỉ cần có mô hình địa hình ở những bước cần cao độ.</p>
+
+<h3 id="mo-bang">Mở bảng điều khiển</h3>
+<ol class="steps">
+  <li>Mở AutoCAD và một bản vẽ bất kỳ.</li>
+  <li>Gõ lệnh <span class="cmd">SNPTK</span> rồi Enter. Bảng điều khiển PTK hiện ra, có thể kéo neo vào cạnh trái/phải màn hình.</li>
+  <li>Nếu lệnh <span class="cmd">SNPTK</span> không chạy (ví dụ file phím tắt chưa nạp), gõ <span class="cmd">PTK_OPEN</span> — lệnh dự phòng luôn có, đồng thời cài lại phím tắt.</li>
+  <li>Lần đầu dùng, vào tab <b>Tài khoản</b> để đăng ký (xem <a href="#tai-khoan">mục 2</a>). Các chức năng yêu cầu đăng nhập.</li>
+</ol>
+
+<h3 id="giao-dien">Giao diện &amp; quy ước</h3>
+<ul>
+  <li><b>6 tab:</b> Địa hình · San nền · Thoát nước · Đường · Tài khoản · Cài đặt.</li>
+  <li>Mỗi tab chia thành các nhóm có <b>số thứ tự</b> (0, 1, 2…) — làm theo thứ tự này là đúng quy trình. Bấm vào tiêu đề nhóm để mở/đóng.</li>
+  <li>Di chuột lên một nút để xem chú thích (tooltip). Ô nhập liệu cạnh nút là thông số của lệnh đó.</li>
+  <li>Sau khi bấm nút, <b>xem dòng lệnh AutoCAD</b>: PTK hỏi chọn đối tượng/pick điểm tại đó. Nhấn <kbd>Esc</kbd> để huỷ.</li>
+  <li>Kết quả nằm trên các layer có hậu tố <code>_PTK</code> hoặc tiền tố <code>PTK-</code>, ví dụ <code>CDTN_PTK</code>, <code>CDTK_PTK</code>, <code>DUONGBAO_PTK</code>, <code>LOTHUNG_PTK</code>, <code>OLUOI_PTK</code>, <code>PTK-DgTimTuyen</code>.</li>
+</ul>
+<div class="note info"><b>Quy ước màu</b>Cao độ tự nhiên (CDTN) và cao độ thiết kế (CDTK) nằm trên hai layer khác màu. Bạn có thể đổi tên/màu layer ở tab Cài đặt, nhưng nên giữ thống nhất trong một dự án.</div>
+
+<h2 id="tai-khoan">2. Tài khoản &amp; cập nhật <span class="tag common">TÀI KHOẢN</span></h2>
+<h3>Đăng ký / đăng nhập</h3>
+<ol class="steps">
+  <li>Mở tab <b>Tài khoản</b>, nhóm <b>1. ĐĂNG KÝ / ĐĂNG NHẬP</b>. Ô <b>Mã License</b> tự hiện mã riêng của máy bạn.</li>
+  <li>Bấm <span class="btnlabel">ĐĂNG KÝ</span>. PTK gửi mã máy lên hệ thống và đăng nhập tự động — không cần tạo tài khoản, mật khẩu.</li>
+  <li>Nếu cần người quản lý kích hoạt, bấm <span class="btnlabel">COPY</span> và gửi mã qua <a href="lien-he.html">trang Liên hệ</a>.</li>
+  <li>Trạng thái đăng nhập hiển thị ngay dưới mã. Bấm <span class="btnlabel">ĐĂNG XUẤT</span> khi muốn chuyển máy.</li>
+</ol>
+<h3>Cập nhật phiên bản</h3>
+<ol class="steps">
+  <li>Nhóm <b>2. CẬP NHẬT PHIÊN BẢN</b> → bấm <span class="btnlabel">KIỂM TRA &amp; CẬP NHẬT PHIÊN BẢN</span>.</li>
+  <li>Nếu có bản mới, PTK tải về và mở cửa sổ cài đặt. <b>Lưu bản vẽ và đóng toàn bộ AutoCAD</b> khi được nhắc.</li>
+  <li>Bộ cài kiểm tra mã băm file, sao lưu DLL cũ (đuôi <code>.backup-…</code>) rồi thay DLL mới. Cài đặt và thư viện block của bạn được giữ nguyên.</li>
+  <li>Mở lại AutoCAD và gõ <span class="cmd">SNPTK</span>.</li>
+</ol>
+
+<h2 id="dia-hinh">3. Địa hình <span class="tag terrain">TAB 1</span></h2>
+<p>Mục tiêu: tạo hai mô hình 3DFACE <code>CDTN_PTK_3DFACE</code> (tự nhiên) và <code>CDTK_PTK_3DFACE</code> (thiết kế). Xem tổng quan ở <a href="chuc-nang/dia-hinh.html">trang Địa hình</a>.</p>
+
+<h3 id="dh-khoi-tao">3.1 Khởi tạo mô hình</h3>
+<ol class="steps">
+  <li><b>Đưa cao độ về đúng layer.</b> Chọn các Text cao độ tự nhiên rồi bấm <span class="btnlabel">LAYER CDTN</span> (hoặc chọn sau khi bấm). Làm tương tự với cao độ thiết kế bằng <span class="btnlabel">LAYER CDTK</span>.</li>
+  <li><b>Chọn nhanh</b>: <span class="btnlabel">SS</span> chọn các đối tượng cùng loại theo đối tượng mẫu; <span class="btnlabel">SA</span> chọn nhanh theo mẫu trong vùng quét — tiện để gom hết Text cao độ của bản đồ khảo sát.</li>
+  <li><b>Đường bao</b>: chọn Polyline khép kín giới hạn khu vực rồi bấm <span class="btnlabel">ĐƯỜNG BAO</span> (layer <code>DUONGBAO_PTK</code>). Mô hình không dựng tam giác ra ngoài đường bao.</li>
+  <li><b>Lỗ thủng</b>: chọn Polyline kín của ao, hồ, công trình giữ nguyên… bấm <span class="btnlabel">LỖ THỦNG</span> (layer <code>LOTHUNG_PTK</code>).</li>
+  <li><b>Cộng text</b>: bấm <span class="btnlabel">CỘNG TEXT</span>, quét các Text số, nhập giá trị cộng/trừ (vd. <code>0.15</code> hoặc <code>-0.15</code>). Text không phải số được bỏ qua.</li>
+  <li><b>Phún điểm</b>: bấm <span class="btnlabel">PHÚN ĐIỂM</span>, chọn chế độ:
+    <ul><li><code>TheoText</code> — quét tối thiểu 3 Text khống chế không thẳng hàng, nhập khoảng cách lưới (vd. <code>10x10</code>), PTK tạo lưới Text cao độ nội suy.</li>
+    <li><code>DoDoc</code> — quét Text đỉnh, nhập độ dốc %, rồi chọn các điểm sẽ dốc về.</li></ul></li>
+</ol>
+
+<h3 id="dh-diem-td">3.2 Rải điểm trắc địa (CSV / TXT / Excel)</h3>
+<ol class="steps">
+  <li>Bấm <span class="btnlabel">RẢI ĐIỂM TRẮC ĐỊA (CSV / TXT / EXCEL)</span>.</li>
+  <li>Chọn file điểm có các cột <b>Tên – X – Y – Z</b> (có thể có mã/ghi chú). Kiểm tra bảng xem trước: cột nào là X, Y, Z; dòng tiêu đề.</li>
+  <li>Chọn những gì cần rải: Point, Text cao độ, Block theo tiền tố tên điểm (vd. điểm "CAY…" chèn block cây), nối Polyline theo mã.</li>
+  <li>Bấm rải. Kiểm tra vị trí trên bản vẽ (toạ độ VN-2000 thường rất lớn — dùng <kbd>Z</kbd> <kbd>E</kbd> để zoom toàn bộ).</li>
+</ol>
+<div class="note warn"><b>Chú ý X/Y</b>Trong trắc địa Việt Nam, X thường là hướng Bắc (tung độ) còn Y là hướng Đông. Nếu điểm bị lệch/xoay 90°, hãy đổi cột X và Y khi nạp.</div>
+
+<h3 id="dh-bmhd">3.3 Tạo mô hình – BMHD</h3>
+<ol class="steps">
+  <li>Nhập <b>TIN Max</b> — chiều dài cạnh tam giác tối đa (để 0 nếu không giới hạn). Giới hạn này loại bỏ các tam giác dài bất thường ở mép khu đo.</li>
+  <li>Bấm <span class="btnlabel">TẠO / CẬP NHẬT MÔ HÌNH - BMHD</span>, chọn bề mặt cần dựng (CDTN hoặc CDTK) và quét vùng dữ liệu.</li>
+  <li>Nếu có điểm trùng XY khác Z, bấm <span class="btnlabel">FIX ALL TRÙNG XY</span> để xử lý toàn bộ theo quy tắc giữ Đầu/Sau/Thấp/Cao (cài trong tab Cài đặt).</li>
+  <li>Dùng ô <b>Hiện CDTK / Hiện CDTN</b> để bật tắt từng mô hình khi xem.</li>
+</ol>
+<div class="note ok"><b>Mẹo</b>Khi sửa hoặc thêm Text cao độ, chỉ cần bấm lại BMHD — mô hình được cập nhật, không cần xoá thủ công.</div>
+
+<h3 id="dh-hieu-chinh">3.4 Hiệu chỉnh mô hình</h3>
+<ul>
+  <li><span class="btnlabel">DCC - LẬT CẠNH 2 TAM GIÁC</span>: chọn cạnh chung của hai tam giác để đổi đường chéo, dùng khi mô hình cắt ngang đỉnh dốc hoặc đáy rãnh sai thực tế.</li>
+  <li><b>ADDP – thêm điểm cao độ</b>: chọn bề mặt (CDTK/CDTN), nhập chiều cao Text và số lẻ, bấm <span class="btnlabel">ADDP - PICK CAO ĐỘ</span> rồi pick các điểm cần ghi cao độ nội suy.</li>
+</ul>
+
+<h3 id="dh-cft">3.5 Đường đồng mức – CFT</h3>
+<ol class="steps">
+  <li>Nhập <b>Bước</b> cao độ (mặc định 0.50 m) và <b>Đường chính mỗi</b> N đường.</li>
+  <li>Bấm <span class="btnlabel">TẠO ĐƯỜNG ĐỒNG MỨC - CFT</span>, chọn mô hình. Đường chính/phụ nằm trên các layer riêng.</li>
+  <li>Ghi nhãn: bấm <span class="btnlabel">GHI NHÃN ĐƯỜNG ĐỒNG MỨC - NDM</span> và vẽ đường cắt qua các đường đồng mức cần ghi.</li>
+</ol>
+
+<h3 id="dh-phu">3.6 Chức năng phụ</h3>
+<ul>
+  <li><span class="btnlabel">HƯỚNG NƯỚC CHẢY - HNC</span>: vẽ mũi tên hướng dốc trên mô hình (layer <code>HNC_PTK</code>) để kiểm tra thoát nước mặt.</li>
+  <li><b>Mặt cắt địa hình</b>: bấm <span class="btnlabel">Thiết lập Profile MCN</span> để chọn kiểu thể hiện, nhập Tỷ lệ X, Tỷ lệ Y, Cao text, rồi bấm <span class="btnlabel">VẼ MẶT CẮT - MCN</span>, vẽ tuyến cắt và pick điểm đặt mặt cắt.</li>
+  <li><span class="btnlabel">TRUY VẾT MCN</span>: chọn một mặt cắt đã vẽ để tìm lại tuyến cắt trên mặt bằng.</li>
+</ul>
+
+<h3 id="dh-map">3.7 Bản đồ &amp; vẽ hiện trạng</h3>
+<ol class="steps">
+  <li>Bấm <span class="btnlabel">GOOGLE MAP</span>. Chọn tỉnh/thành (để lấy kinh tuyến trục VN-2000), loại ảnh và mức Zoom.</li>
+  <li>Pick 2 góc vùng cần lấy ảnh. PTK tải ảnh, ghép, làm nét và chèn đúng toạ độ trên layer <code>MAP_PTK</code>. Ô nào chưa có ảnh vệ tinh sẽ lấy từ mức Zoom thấp hơn.</li>
+  <li><b>Vẽ hiện trạng</b>: chọn loại đối tượng cần nhận diện (nhà, tim đường, mép đường, mương, ao hồ, cây đơn, vùng cây xanh), pick 2 góc vùng. Vùng quá lớn sẽ được báo để thu nhỏ hoặc giảm Zoom.</li>
+  <li>Lần đầu dùng ở một khu vực, PTK hỏi tải dữ liệu viền nhà <b>Google Open Buildings</b> (chỉ tải 1 lần, lưu trên máy, dùng lại cho vùng ~150 km). Chọn <b>No</b> để chỉ dùng tự nhận diện từ ảnh.</li>
+</ol>
+<div class="note warn"><b>Cần mạng Internet</b>Ảnh bản đồ và dữ liệu nhà được tải từ Internet. Kết quả nhận diện tự động có thể sót/sai — luôn đối chiếu với ảnh và khảo sát thực địa. Dữ liệu nhà là ảnh năm 2023, công trình xây sau đó sẽ không có.</div>
+
+<h3 id="dh-kiem-tra">3.8 Kiểm tra</h3>
+<p>Bấm <span class="btnlabel">KIỂM TRA &amp; SỬA LỖI - KT_PTK</span>. PTK tìm:</p>
+<ul>
+  <li>Các cao độ trùng vị trí: với mỗi lỗi chọn <b>YES</b> (xoá đối tượng đang chọn), <b>NO</b> (giữ nguyên) hoặc <b>FIX ALL</b> (xoá toàn bộ lỗi trùng).</li>
+  <li>Các vùng/đoạn chưa được 3DFACE CDTK và CDTN phủ đầy đủ — cần bổ sung điểm trước khi tính san nền.</li>
+</ul>
+
+<h2 id="san-nen">4. San nền <span class="tag grading">TAB 2</span></h2>
+<div class="note info"><b>Điều kiện</b>Đã có cả <code>CDTN_PTK_3DFACE</code> và <code>CDTK_PTK_3DFACE</code> phủ kín khu vực, và một Polyline khép kín làm đường bao. Xem tổng quan ở <a href="chuc-nang/san-nen.html">trang San nền</a>.</div>
+
+<h3 id="sn-oluoi">4.1 Vẽ ô lưới – VOL</h3>
+<ol class="steps">
+  <li>Nhập kích thước ô <b>Ô X</b> và <b>Y</b> (vd. 20 × 20 m).</li>
+  <li>Bấm <span class="btnlabel">VẼ Ô LƯỚI - VOL</span>. Theo trình tự: chọn <b>Đường bao</b> → chọn <b>Lỗ thủng</b> (Enter nếu không có) → pick <b>điểm bắt đầu</b> → pick điểm xác định <b>hướng rải</b> (hướng cột A → B → C).</li>
+  <li>Nhập tên mô hình san nền. Ô lưới được vẽ trên layer <code>OLUOI_PTK</code>, ô ở mép tự cắt theo biên.</li>
+</ol>
+
+<h3 id="sn-gop">4.2 Gộp ô lưới</h3>
+<ul>
+  <li><b>Tự động</b>: nhập <b>Ngưỡng diện tích nhỏ hơn</b> (m²) rồi bấm <span class="btnlabel">GỘP TỰ ĐỘNG - GOL</span>, quét vùng ô lưới. Các ô vụn ở mép nhỏ hơn ngưỡng được gộp.</li>
+  <li><b>Thủ công</b>: bấm <span class="btnlabel">GỘP THỦ CÔNG</span> và chọn các ô cần gộp thành một.</li>
+</ul>
+
+<h3 id="sn-tinh">4.3 Tính khối lượng san nền</h3>
+<ol class="steps">
+  <li>Bấm <span class="btnlabel">TÍNH SAN NỀN - KHỐI LƯỢNG</span>.</li>
+  <li>Chọn phương pháp: <code>TrungBinhGoc</code> (trung bình cao độ tại các góc ô — cách truyền thống) hoặc <code>NoiSuyTamGiac</code> (tích phân giao cắt TIN CDTK–CDTN — chính xác hơn với địa hình phức tạp).</li>
+  <li>Quét chọn <b>ô lưới và đường bao</b> (<code>DUONGBAO_PTK</code>) của các mô hình cần tính. Mỗi đường bao là một mô hình độc lập; ô không nằm trong đường bao đã chọn sẽ bị bỏ qua.</li>
+  <li>Kết quả (cao độ TN/TK, chiều cao đào đắp, diện tích, khối lượng) được ghi bằng block lên từng ô và lập bảng tổng.</li>
+</ol>
+<div class="note warn"><b>Chỉ tính những gì bạn quét</b>PTK không tự lấy thêm đối tượng ngoài vùng chọn. Hãy quét đủ ô lưới và đường bao.</div>
+
+<h3 id="sn-phanlop">4.4 Phân lớp đất</h3>
+<ol class="steps">
+  <li>Nhập <b>Chiều dày phân lớp max</b> và <b>min</b> (min ≤ max), chọn <b>Phương án</b>: Đắp, Đào hoặc Đào + Đắp; chọn bố trí bản phân lớp: <i>Từ trên xuống dưới</i> hoặc <i>Theo hàng ngang</i>.</li>
+  <li>Bấm <span class="btnlabel">CHẠY PHÂN LỚP</span>, quét <code>DUONGBAO_PTK</code> + ô lưới (+ <code>LOTHUNG_PTK</code> nếu cần) của mô hình đã tính san nền.</li>
+  <li>Pick góc trái trên để đặt bản phân lớp đầu tiên.</li>
+</ol>
+<p>Quy tắc: các lớp sắp từ thấp lên cao; lớp dưới giữ chiều dày MAX; nếu lớp trên cùng mỏng hơn MIN thì chỉ 3 lớp trên cùng được hiệu chỉnh. Tổng V đào/V đắp được đối chiếu lại với mô hình gốc.</p>
+
+<h3 id="sn-taluy">4.5 Taluy – trắc ngang &amp; khối lượng</h3>
+<ol class="steps">
+  <li>Nhập <b>Khoảng cách cọc</b>, <b>Taluy đào 1:m</b>, <b>Taluy đắp 1:m</b>. Xem hình <b>PREVIEW TALUY ĐÀO / ĐẮP</b>.</li>
+  <li>Nếu có giật cấp: mở <b>THÔNG SỐ GIẬT CẤP TALUY</b>, nhập Cao giật cấp, Rộng cơ, Dốc cơ (%) cho đào và đắp; chọn bố trí mặt cắt.</li>
+  <li>Bấm <span class="btnlabel">VẼ TALUY</span>, chọn tuyến mép san nền, pick một điểm về phía <b>mở taluy</b>, pick điểm đặt trắc ngang đầu tiên, nhập chiều cao Text.</li>
+  <li>Cần thêm mặt cắt tại vị trí đặc biệt: bấm <span class="btnlabel">THÊM MẶT CẮT</span> và click vị trí trên tuyến.</li>
+</ol>
+
+<h3 id="sn-xuat">4.6 Tổng hợp &amp; xuất khối lượng</h3>
+<ul>
+  <li><span class="btnlabel">TỔNG HỢP SAN NỀN + TALUY ĐÃ CHỌN</span>: quét các bảng tổng san nền và mặt cắt taluy, pick vị trí đặt block tổng hợp <code>TongCot_PTK</code>.</li>
+  <li><span class="btnlabel">XUẤT SAN NỀN + TALUY + PHÂN LỚP ĐÃ CHỌN SANG EXCEL</span>: quét ô lưới, mặt cắt taluy, bản phân lớp cần xuất → chọn nơi lưu file Excel.</li>
+</ul>
+
+<h2 id="thoat-nuoc">5. Thoát nước <span class="tag drain">TAB 3</span></h2>
+<p>Xem tổng quan ở <a href="chuc-nang/thoat-nuoc.html">trang Thoát nước</a>. Cần có mô hình địa hình để lấy cao độ mặt đất.</p>
+
+<h3 id="tn-tim">5.1 Tim tuyến</h3>
+<ol class="steps">
+  <li>Chọn <b>Loại mạng</b>: Nước mưa hoặc Nước thải; nhập <b>Tên tuyến</b>.</li>
+  <li>Bấm <span class="btnlabel">VẼ TIM TUYẾN</span> và vẽ theo hướng dòng chảy (từ thượng lưu về hạ lưu), hoặc chọn Polyline có sẵn rồi bấm <span class="btnlabel">GÁN TIM TUYẾN</span>. Tim nằm trên layer <code>PTK-DgTimTuyen</code>.</li>
+</ol>
+
+<h3 id="tn-hoga">5.2 Hố ga &amp; đoạn cống</h3>
+<ol class="steps">
+  <li>Nhập thông số mặc định: <b>K/C hố ga</b> (m), <b>Kích thước</b> cống, <b>Độ dốc</b> (%), <b>Vật liệu</b>, <b>B</b> và <b>L hố ga</b>.</li>
+  <li>Bấm <span class="btnlabel">RẢI HỐ GA</span> và chọn tim tuyến — hố ga được rải theo khoảng cách.</li>
+  <li><span class="btnlabel">ĐỔI HỐ GA</span>: chuyển hố ga chính ↔ phụ.</li>
+  <li><span class="btnlabel">THIẾT KẾ</span>: chọn đoạn cống để gán kích thước (D600, 2D600, B×H…), độ dốc, vật liệu.</li>
+  <li><span class="btnlabel">THÔNG SỐ HG</span>: chọn hố ga để sửa cao độ, kích thước, độ sâu.</li>
+  <li>Sau mọi thay đổi, bấm <span class="btnlabel">CẬP NHẬT / NỘI SUY TUYẾN</span> để tính lại cao độ, khoảng cách cho cả tuyến.</li>
+</ol>
+
+<h3 id="tn-mb">5.3 Thể hiện &amp; dữ liệu mặt bằng</h3>
+<ul>
+  <li><span class="btnlabel">TẠO ĐƯỜNG GIÓNG</span> — đường dẫn ghi chú từ hố ga.</li>
+  <li><span class="btnlabel">ĐIỀN THÔNG SỐ MB</span> — ghi D, i, L lên mặt bằng.</li>
+  <li><span class="btnlabel">THỂ HIỆN CAO ĐỘ</span> / <span class="btnlabel">CẬP NHẬT CAO ĐỘ</span> — ghi và làm mới cao độ nắp/đáy hố ga.</li>
+  <li><span class="btnlabel">THỐNG KÊ SƠ BỘ</span> và <span class="btnlabel">XUẤT CSV</span> — thống kê số lượng hố ga, chiều dài cống theo loại.</li>
+</ul>
+
+<h3 id="tn-thuyluc">5.4 Thủy lực</h3>
+<ol class="steps">
+  <li>Vẽ ranh lưu vực bằng Polyline kín hoặc Hatch.</li>
+  <li>Bấm <span class="btnlabel">GÁN DIỆN TÍCH FTC + C</span>, quét lưu vực và nhập hệ số dòng chảy <b>C</b>. PTK tự nhận hố ga chính + phụ trong vùng và chia vùng ảnh hưởng theo khoảng cách hố ga.</li>
+  <li>Với mạng nước thải: nhập lưu lượng đơn vị q (l/s.ha) hoặc QT trong thiết lập thủy lực.</li>
+  <li>Bấm <span class="btnlabel">TỰ ĐỘNG THIẾT KẾ</span>, chọn <b>hố ga hạ lưu</b>. PTK tính lưu lượng từng đoạn HG(i)→HG(i+1), chọn D – i – CĐTK và tự kiểm tra theo TCVN 7957:2023; danh sách <b>các đoạn chưa đạt</b> được liệt kê để bạn xử lý.</li>
+  <li>Xuất bảng tính thủy lực ra Excel/Word khi hoàn tất.</li>
+</ol>
+
+<h3 id="tn-tracdoc">5.5 Trắc dọc &amp; mặt cắt ngang cống</h3>
+<ol class="steps">
+  <li>Trong nhóm <b>4. CHUẨN BỊ &amp; THIẾT LẬP TRẮC DỌC / NGANG</b> nhập: Tỷ lệ ngang, Tỷ lệ đứng, Cao chữ, Cao hàng, Đáy cống – HG, Dày đáy HG, Phủ min đỉnh, Sâu tối đa.</li>
+  <li>Bấm <span class="btnlabel">THIẾT LẬP TRẮC DỌC</span> để chọn kiểu bảng, rồi <span class="btnlabel">VẼ TRẮC DỌC</span>, chọn tuyến và pick điểm đặt.</li>
+  <li>Mặt cắt đào cống: nhập Taluy đào 1:m, K/c đào đáy, H/L gối, H lót, L 1 ống, Bề rộng gối, Số gối/1 ống. Bấm <span class="btnlabel">THIẾT LẬP MẶT CẮT NGANG CỐNG</span> để khai báo riêng từng loại cống và lưu mẫu.</li>
+  <li>Bấm <span class="btnlabel">VẼ MẶT CẮT NGANG</span> để vẽ mặt cắt đào cống và khối lượng.</li>
+</ol>
+
+<h2 id="duong">6. Đường giao thông <span class="tag road">TAB 4</span></h2>
+<p>Xem tổng quan ở <a href="chuc-nang/duong.html">trang Đường</a>. Ô <b>Dự án</b> ở đầu tab cho biết tuyến đang làm việc; nút <span class="btnlabel">Bước tiếp theo</span> gợi ý việc cần làm tiếp.</p>
+
+<h3 id="d-tim">6.1 Tim tuyến và bình đồ</h3>
+<ol class="steps">
+  <li>Nhập <b>Tên tuyến</b> và <b>R cong</b> (m).</li>
+  <li>Bấm <span class="btnlabel">Vẽ tim mới</span> và vẽ các đỉnh; đường cong bán kính R được chèn tại đỉnh. Hoặc chọn Polyline rồi bấm <span class="btnlabel">Gán tim</span>.</li>
+  <li><span class="btnlabel">Ghi kích thước</span> để ghi yếu tố cong và kích thước lên bình đồ.</li>
+</ol>
+
+<h3 id="d-coc">6.2 Bố trí và cập nhật cọc</h3>
+<ul>
+  <li><span class="btnlabel">Rải cọc</span>: rải cọc đều theo khoảng cách, kèm cọc đặc biệt (đầu/cuối cong).</li>
+  <li><span class="btnlabel">Chèn cọc</span>: thêm cọc tại vị trí bất kỳ (giao cắt, cống, nút).</li>
+  <li><span class="btnlabel">Đọc cọc CAD</span>: đọc lại cọc sau khi bạn sửa tim/cọc trên CAD.</li>
+  <li><span class="btnlabel">Khôi phục cọc</span>: khôi phục hiển thị cọc bị xoá/ẩn.</li>
+</ul>
+
+<h3 id="d-tracdoc">6.3 Trắc dọc và đường đỏ</h3>
+<ol class="steps">
+  <li>Chọn <b>Nguồn TN</b> (mô hình tự nhiên). Tích <b>Ghi chênh cao TK - TN</b> nếu muốn thể hiện chênh cao.</li>
+  <li><span class="btnlabel">Cài đặt TD</span>: thiết lập tỷ lệ và kiểu nét trắc dọc. Bấm <span class="btnlabel">Vẽ trắc dọc</span> và pick điểm đặt.</li>
+  <li>Thiết kế đường đỏ bằng một trong các cách:
+    <ul><li><span class="btnlabel">Vẽ đỏ bằng điểm</span> — pick các điểm đổi dốc trên trắc dọc.</li>
+    <li><span class="btnlabel">Vẽ đỏ cao độ/dốc</span> — chọn đường CĐTN trên trắc dọc rồi nhập cao độ hoặc độ dốc theo từng cọc.</li>
+    <li><span class="btnlabel">Gán đường đỏ</span> — gán Polyline có sẵn.</li></ul></li>
+  <li><span class="btnlabel">PVI / cong đứng</span>: bảng đỉnh đổi dốc và bán kính cong đứng.</li>
+  <li><span class="btnlabel">Sửa dốc theo cọc</span>: chọn tim và hai cọc trên mặt bằng để sửa dốc đoạn đó.</li>
+  <li><span class="btnlabel">Ghi CĐTK mặt bằng</span>: sửa nhãn PTK trên mặt bằng, ví dụ <code>C11 12.35</code> (cao độ) hoặc <code>C11 -1.5%</code> (dốc tính từ cọc trước). Khi kết thúc lệnh, TD và MCN được cập nhật.</li>
+</ol>
+
+<h3 id="d-mcdh">6.4 Mặt cắt điển hình và gán đoạn</h3>
+<ol class="steps">
+  <li><span class="btnlabel">Tạo MCĐH</span>: khai báo các thành phần lòng đường, hè, dải phân cách, kết cấu áo đường (các lớp), taluy, độ dốc ngang. <span class="btnlabel">Sửa MCĐH</span> để chỉnh mẫu.</li>
+  <li>Mở <b>Gán mẫu theo khoảng cọc</b>: mỗi dòng gồm Tuyến – Mẫu – cọc Đầu – cọc Cuối. Bấm <span class="btnlabel">Thêm đoạn</span>, chọn giá trị, rồi <span class="btnlabel">Lưu đoạn</span>. <span class="btnlabel">Xóa đoạn gán</span> để bỏ.</li>
+  <li>Dùng <span class="btnlabel">Kiểm tra MCĐH</span> (trong Tiện ích) để rà lỗi mẫu trước khi tính.</li>
+</ol>
+
+<h3 id="d-mcn">6.5 Trắc ngang và khối lượng</h3>
+<ol class="steps">
+  <li><span class="btnlabel">Thiết lập MCN</span>: cài đặt nét và khối lượng trong cửa sổ hai tab.</li>
+  <li><span class="btnlabel">Xuất MCN</span>: chọn tỷ lệ, cao chữ, hướng xếp (<b>Đứng</b>/<b>Ngang</b>) rồi pick điểm đặt.</li>
+  <li>Khối lượng: <span class="btnlabel">Phân vùng MCN</span> chia vùng (Region) khối lượng; <span class="btnlabel">Áp dụng 2 MCN</span> cập nhật khối lượng từ 2 MCN đại diện; <span class="btnlabel">Liên kết đào cống</span> trừ phần rãnh cống trùng nền đường.</li>
+  <li>Xuất hồ sơ: <span class="btnlabel">Xuất Excel MCN</span> (từng mặt cắt), <span class="btnlabel">Xuất Excel tuyến</span> (tổng hợp), <span class="btnlabel">Word toàn tuyến</span> (thuyết minh).</li>
+</ol>
+
+<h3 id="d-hoanthien">6.6 Hoàn thiện mặt bằng</h3>
+<ul>
+  <li><b>Vuốt nối khi đổi MCĐH</b>: nhập <b>Tỷ lệ vuốt 1:</b> (chiều dài vuốt = chênh bề rộng mỗi mép × hệ số, đối chiếu TCVN 13592:2022), <b>L tối thiểu</b>, <b>Dạng vuốt</b> (Cong S / Thẳng), <b>Vị trí</b> (Giữa ranh / Kết thúc tại ranh / Bắt đầu tại ranh).</li>
+  <li><span class="btnlabel">Vẽ biên từ MCN</span>: vẽ mép đường, bó vỉa, hè theo mẫu đã gán.</li>
+  <li><span class="btnlabel">Thiết kế nút giao</span>: bó vỉa, cao độ và khối lượng nút giao.</li>
+  <li><span class="btnlabel">Bình đồ tim tuyến</span>: quét tim + MCN + trắc dọc, đọc số liệu mới nhất, vẽ lại biên cũ, ghi cao độ/đồng mức thiết kế lên bình đồ.</li>
+  <li><span class="btnlabel">Đồng bộ / hoàn thiện mặt bằng</span> và <span class="btnlabel">Đổi layer biên PTK</span> khi cần.</li>
+</ul>
+<div class="note info"><b>Khi sửa bản vẽ</b>Sửa CAD xong hãy bấm <b>Đồng bộ</b>. Nếu đổi tim/cọc phải cập nhật cọc và kiểm tra lại trắc dọc. Muốn đổi bề rộng mặt bằng, sửa biên CAD nguồn và gán chế độ lấy mặt bằng — không sửa biên do PTK tự sinh. Sau khi tính lại, xuất lại MCN và cập nhật nút giao.</div>
+
+<h3 id="d-tienich">6.7 Tiện ích &amp; quản lý dự án</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Nút</th><th>Công dụng</th></tr></thead>
+<tbody>
+<tr><td>Cập nhật TD / MCN</td><td>Quét tim tuyến, đọc cọc hiện có, nội suy đường đỏ cũ và thay bảng TD/MCN tại vị trí cũ.</td></tr>
+<tr><td>Rải lại toàn dự án</td><td>Tính và thay thế toàn bộ TD/MCN đang quản lý của mọi tim PTK trong DWG.</td></tr>
+<tr><td>Quản lý tuyến</td><td>Trung tâm dự án: chọn/kích hoạt tuyến, dựng lại, zoom tới trắc dọc.</td></tr>
+<tr><td>Kiểm tra dự án</td><td>Báo cáo tình trạng dữ liệu từng tuyến.</td></tr>
+<tr><td>Cọc PVI / Region</td><td>Bổ sung cọc thiết kế tại PVI và ranh vùng.</td></tr>
+<tr><td>Tìm bảng TD · Gán lại bảng TD</td><td>Tìm và liên kết lại bảng trắc dọc với tim tuyến.</td></tr>
+<tr><td>Xóa đường đỏ · Khôi phục TD/MCN</td><td>Xoá đường đỏ một vùng; khôi phục TD/MCN bị mất.</td></tr>
+<tr><td>Phân đoạn KM · Bỏ quy tắc Hatch</td><td>Khối lượng theo lý trình; bỏ quy tắc hatch đại diện.</td></tr>
+<tr><td>Mở cấu hình · Lưu cấu hình</td><td>Lưu/mở toàn bộ thiết lập đường ra file để dùng lại.</td></tr>
+<tr><td>Hướng dẫn</td><td>Hiện quy trình 6 bước ngay trong phần mềm.</td></tr>
+</tbody></table></div>
+
+<h2 id="cai-dat-chung">7. Tab Cài đặt <span class="tag common">CÀI ĐẶT</span></h2>
+<p>Tab Cài đặt lưu thông số mặc định cho mọi lệnh. Thay đổi được lưu vào file cấu hình cạnh phần mềm và giữ lại khi cập nhật phiên bản.</p>
+<ul>
+  <li><b>Layer &amp; hiển thị</b>: bảng Hạng mục – Tên layer – ACI (màu) – Linetype – LW (nét in). Sửa trực tiếp trong bảng.</li>
+  <li><b>BMHD</b>: TIN Max mặc định, quy tắc xử lý điểm trùng.</li>
+  <li><b>ADDP</b>: chiều cao chữ, số lẻ, kiểu ghi cao độ.</li>
+  <li><b>CFT / NDM</b>: bước đồng mức, đường chính, layer và kiểu chữ nhãn.</li>
+  <li><b>HNC</b>: kích thước, mật độ mũi tên.</li>
+  <li><b>MCN / Truy vết MCN</b>: tỷ lệ, bảng, chữ của mặt cắt địa hình.</li>
+  <li><b>Cài đặt san nền</b>: layer, ô lưới &amp; block, taluy – trắc ngang độc lập, thông số nâng cao.</li>
+  <li><b>Cài đặt thoát nước</b>: mặc định tuyến/hố ga/cống, trắc dọc/lớp phủ, tự động thiết kế D – i – CĐTK, căn cứ tiêu chuẩn.</li>
+  <li><b>Thiết lập phím tắt</b>: đổi tên lệnh gõ tắt (xem mục 8).</li>
+</ul>
+
+<h2 id="phim-tat">8. Phím tắt &amp; lệnh gõ</h2>
+<p>Mỗi nút trên bảng điều khiển đều có lệnh gõ tương ứng. Tên mặc định chính là mã lệnh bên dưới; bạn có thể đổi trong <b>Thiết lập phím tắt</b> (tên chỉ gồm A–Z, 0–9, dấu _, bắt đầu bằng chữ, tối đa 32 ký tự). Sau khi lưu, PTK tự nạp lại; nếu chưa có hiệu lực, gõ <span class="cmd">REINIT</span> và tích <b>PGP File</b>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Lệnh</th><th>Chức năng</th><th>Tab</th></tr></thead>
+<tbody>
+<tr><td><code>SNPTK</code></td><td>Mở bảng điều khiển</td><td>Chung</td></tr>
+<tr><td><code>PTK_OPEN</code></td><td>Mở bảng điều khiển (dự phòng) + cài lại phím tắt</td><td>Chung</td></tr>
+<tr><td><code>DIEMTD_PTK</code></td><td>Rải điểm trắc địa CSV/TXT/Excel</td><td>Địa hình</td></tr>
+<tr><td><code>INIT_CDTN_PTK</code> · <code>INIT_CDTK_PTK</code></td><td>Đưa Text về layer CDTN / CDTK</td><td>Địa hình</td></tr>
+<tr><td><code>INIT_BOUNDARY_PTK</code> · <code>INIT_HOLE_PTK</code></td><td>Đường bao · Lỗ thủng</td><td>Địa hình</td></tr>
+<tr><td><code>SS_PTK</code> · <code>SA_PTK</code></td><td>Chọn nhanh theo mẫu</td><td>Địa hình</td></tr>
+<tr><td><code>CONGTEXT_PTK</code> · <code>PHUNDIEM_PTK</code></td><td>Cộng text · Phún điểm</td><td>Địa hình</td></tr>
+<tr><td><code>BMHD_PTK</code> · <code>BMHD_FIXALL_PTK</code></td><td>Tạo mô hình · Fix trùng XY</td><td>Địa hình</td></tr>
+<tr><td><code>DCC_PTK</code> · <code>ADDP_PTK</code></td><td>Lật cạnh · Pick cao độ</td><td>Địa hình</td></tr>
+<tr><td><code>CFT_PTK</code> · <code>NDM_PTK</code></td><td>Đường đồng mức · Ghi nhãn</td><td>Địa hình</td></tr>
+<tr><td><code>HNC_PTK</code> · <code>MCN_PTK</code> · <code>TVMCN_PTK</code></td><td>Hướng nước · Mặt cắt · Truy vết</td><td>Địa hình</td></tr>
+<tr><td><code>MAP_PTK</code> · <code>FACE_PTK</code> · <code>KT_PTK</code></td><td>Bản đồ · Ẩn/hiện 3DFACE · Kiểm tra lỗi</td><td>Địa hình</td></tr>
+<tr><td><code>VOL_PTK</code> · <code>GOL_PTK</code> · <code>GOLTC_PTK</code></td><td>Vẽ ô lưới · Gộp tự động · Gộp thủ công</td><td>San nền</td></tr>
+<tr><td><code>SAN_NEN_PTK</code> · <code>TALUY_PTK</code> · <code>XKL_PTK</code></td><td>Tính san nền · Vẽ taluy · Xuất Excel</td><td>San nền</td></tr>
+<tr><td><code>HTIM_PTK</code> · <code>HRAIHOGA_PTK</code> · <code>HPIPE_PTK</code></td><td>Tim tuyến · Rải hố ga · Thiết kế cống</td><td>Thoát nước</td></tr>
+<tr><td><code>HEDIT_HG_PTK</code> · <code>HUPD_PTK</code></td><td>Thông số HG · Cập nhật tuyến</td><td>Thoát nước</td></tr>
+<tr><td><code>HPL_PTK</code> · <code>HDULIEU_PTK</code> · <code>HCOTE_PTK</code> · <code>HCAODO_PTK</code></td><td>Đường gióng · Thông số MB · Cao độ</td><td>Thoát nước</td></tr>
+<tr><td><code>HTHGKE_PTK</code> · <code>FAREA_PTK</code></td><td>Thống kê · Gán lưu vực F, C</td><td>Thoát nước</td></tr>
+<tr><td><code>FSETUP_PTK</code> · <code>FHYD_PTK</code> · <code>FSTAT_PTK</code></td><td>Thiết lập · Tính · Xuất thống kê thủy lực</td><td>Thoát nước</td></tr>
+<tr><td><code>HMCN_PTK</code> · <code>KTDT</code></td><td>Mặt cắt cống · Kiểm tra diện tích MCN</td><td>Thoát nước</td></tr>
+<tr><td><code>PTK_DUONG_VETIM</code> · <code>PTK_DUONG_GANTIM</code></td><td>Vẽ tim · Gán tim</td><td>Đường</td></tr>
+<tr><td><code>PTK_DUONG_RAICOC</code> · <code>PTK_DUONG_CHENCOC</code></td><td>Rải cọc · Chèn cọc</td><td>Đường</td></tr>
+<tr><td><code>PTK_DUONG_VETD</code> · <code>PTK_DUONG_VEDO</code> · <code>PTK_DUONG_GANDO</code></td><td>Vẽ trắc dọc · Vẽ đỏ · Gán đỏ</td><td>Đường</td></tr>
+<tr><td><code>PTK_DUONG_TAOMCDH</code> · <code>PTK_DUONG_SUAMCDH</code></td><td>Tạo / sửa MCĐH</td><td>Đường</td></tr>
+<tr><td><code>PTK_DUONG_XUATMCN</code> · <code>PTK_DUONG_XUATKLTOAN</code> · <code>PTK_DUONG_XUATWORD</code></td><td>Xuất MCN · Excel toàn tuyến · Word</td><td>Đường</td></tr>
+<tr><td><code>PTK_DUONG_VEMB</code> · <code>PTK_DUONG_NUTGIAO</code></td><td>Vẽ mặt bằng · Nút giao</td><td>Đường</td></tr>
+<tr><td><code>PTK_DUONG_CORRIDOR</code> · <code>PTK_DUONG_KIEMTRADA</code> · <code>PTK_DUONG_HUONGDAN</code></td><td>Trung tâm dự án · Kiểm tra · Hướng dẫn</td><td>Đường</td></tr>
+</tbody></table></div>
+
+<h2 id="su-co">9. Xử lý sự cố</h2>
+<details class="faq"><summary>Gõ SNPTK báo "Unknown command"</summary><div>Gõ <code>PTK_OPEN</code> để mở bảng và cài lại phím tắt. Nếu PTK_OPEN cũng không có, plugin chưa được nạp — làm lại bước NETLOAD/tự khởi động trong trang <a href="cai-dat.html">Cài đặt</a>.</div></details>
+<details class="faq"><summary>Bấm nút báo phải đăng nhập</summary><div>Vào tab Tài khoản, bấm ĐĂNG KÝ. Nếu vẫn chưa được, bấm COPY mã license và gửi qua trang <a href="lien-he.html">Liên hệ</a>.</div></details>
+<details class="faq"><summary>"Không tìm đủ 3DFACE CDTK/CDTN" khi tính san nền, taluy</summary><div>Dựng lại mô hình bằng BMHD cho cả hai bề mặt, và kiểm tra bằng KT_PTK xem có vùng chưa phủ kín không. Bổ sung điểm cao độ ở vùng trống.</div></details>
+<details class="faq"><summary>Mô hình có tam giác dài bất thường ở mép</summary><div>Đặt TIN Max nhỏ hơn (vd. 2–3 lần khoảng cách điểm đo), hoặc khai báo Đường bao, rồi chạy lại BMHD.</div></details>
+<details class="faq"><summary>Điểm trắc địa rải sai vị trí hoặc bị xoay</summary><div>Đổi cột X và Y khi nạp file (X trắc địa là hướng Bắc). Kiểm tra dấu thập phân (dấu chấm hay phẩy) trong file.</div></details>
+<details class="faq"><summary>Ảnh bản đồ bị ô xám</summary><div>Một số ô không tải được do mạng hoặc dịch vụ bản đồ chặn. Chạy lại sau ít phút, hoặc giảm mức Zoom / thu nhỏ vùng.</div></details>
+<details class="faq"><summary>Đổi phím tắt nhưng gõ không ăn</summary><div>Gõ lệnh <code>REINIT</code>, tích PGP File, OK — hoặc đóng mở lại AutoCAD.</div></details>
+<details class="faq"><summary>Cập nhật phiên bản báo "Installation not completed"</summary><div>Đóng toàn bộ AutoCAD rồi chạy lại cập nhật. Không xoá DLL đang có. Nếu vẫn lỗi, tải bộ cài thủ công ở trang <a href="tai-ve.html">Tải về</a>.</div></details>
+<p style="margin-top:24px">Chưa tìm thấy câu trả lời? <a href="lien-he.html">Liên hệ hỗ trợ</a>.</p>
+</article>
+</div>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
